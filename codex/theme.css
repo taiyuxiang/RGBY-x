@@ -1,0 +1,367 @@
+/* RGBY-x / RGBY-Codex · Mint. Keep layout, sizing and controls with the client. */
+html:root {
+  --k-red:#FF4D3D; --k-yellow:#FFD22E; --k-green:#22D37E; --k-blue:#2E8BFF;
+  --k-shell:var(--color-surface,var(--app-color-background-surface,#1A1A1A)); --k-main:var(--k-shell); --k-input:#363636;
+  --k-ink:var(--color-text-primary,#E1E1E1);
+  --k-mint:#74AA9C;
+  --k-ui:"RGBY Dash","RGBY UI","Open Sans","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",serif;
+  --k-code:"RGBY Mono","JetBrains Mono","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",monospace;
+  --k-band:linear-gradient(90deg,var(--k-red) 0% 25%,var(--k-blue) 25% 50%,var(--k-yellow) 50% 75%,var(--k-green) 75% 100%);
+  --font-mono:var(--k-code)!important;
+  --font-code-size:var(--codex-chat-font-size,14px)!important;
+  --codex-chat-code-font-size:var(--codex-chat-font-size,14px)!important;
+  --font-sans:var(--k-ui)!important;
+  --font-ui-family:var(--k-ui)!important;
+  --font-code-family:var(--k-code)!important;
+  --font-openai-sans:var(--k-ui)!important;
+}
+@media (forced-colors:none) {
+  /* The shell, panes and scroll fades use the app's own surface tokens. */
+  html:root :is(body,[data-app-shell-frame],aside.app-shell-left-panel) {
+    --color-surface:var(--k-shell)!important;
+    --color-token-main-surface-primary:var(--k-shell)!important;
+    background-color:var(--k-shell)!important;
+    color:var(--k-ink)!important;
+    font-family:var(--k-ui)!important;
+  }
+  /* Match the Windows menu strip to the sidebar, without the native shell wash. */
+  html:root [data-app-shell-frame] {
+    background-image:none!important;
+    --codex-titlebar-tint:var(--k-shell)!important;
+    --app-shell-sidebar-divider:transparent!important;
+  }
+  html:root :is(main[data-app-shell-main-surface],main.main-surface,.thread-scroll-container) {
+    --color-surface:var(--k-main)!important;
+    --color-token-main-surface-primary:var(--k-main)!important;
+    --color-background-primary-surface:var(--k-main)!important;
+    background-color:var(--k-main)!important;
+    color:var(--k-ink)!important;
+  }
+  html:root :is(main[data-app-shell-main-surface], [data-app-shell-surface-backing]) {
+    border-start-start-radius:0!important;
+    border-end-start-radius:0!important;
+  }
+  html:root [data-app-shell-surface-backing]::after {box-shadow:none!important}
+  html:root main [data-app-shell-fade] {color:var(--k-main)!important}
+  html:root main [data-includes-composer] [class*="footer-"]:has([data-thread-composer-backdrop]) {--color-surface:var(--k-main)!important}
+  /* Fade to the same canvas *above* the editor, so a scrolled paragraph
+     cannot show through the four open corners of the rounded surface. */
+  html:root main [data-includes-composer] [class^="footer-"]:has([data-thread-composer-backdrop] [data-composer-body]):not(:has(.composer-question-open))::before {
+    top:-16px!important;bottom:0!important;height:auto!important;
+    background:linear-gradient(to bottom,transparent,var(--k-main) 16px)!important;
+    pointer-events:none!important;
+  }
+  html:root .thread-scroll-container:focus-visible + [class*="peer-focus-visible/transcript:ring"] {
+    box-shadow:none!important;
+  }
+
+  /* Match the normal text color, rather than painting individual icons. */
+  html:root :is(aside.app-shell-left-panel,[data-app-shell-frame] [data-orientation="horizontal"],:is([data-codex-composer-root],[data-composer-body]),[data-turn-transcript]) {
+    --color-text:var(--k-ink)!important;
+    --color-text-secondary:var(--k-ink)!important;
+    --color-text-tertiary:var(--k-ink)!important;
+    --color-text-emphasis:var(--k-ink)!important;
+  }
+  html:root :is([data-turn-transcript], [data-message-author-role], [class*="markdown"], .ProseMirror) {
+    font-family:var(--k-ui)!important;
+    color:var(--k-ink)!important;
+  }
+  html:root :is([data-turn-transcript] p,[data-turn-disclosure-button],[data-thinking="true"],[data-turn-disclosure-button] svg,[data-turn-disclosure-button] span,[data-testid="home-icon"],[data-testid="home-icon"] svg) {
+    color:var(--k-ink)!important;
+  }
+  html:root :is(pre,code,kbd,pre *,code *,.cm-content) {font-family:var(--k-code)!important}
+  /* Inline code normally uses 0.92em. Match the chat size instead. */
+  html:root :is([data-turn-transcript],[data-markdown-text-style],[data-message-author-role],.ProseMirror) :is([class*="InlineCode-"],pre,code,.cm-content) {
+    font-size:var(--codex-chat-font-size,14px)!important;
+  }
+  /* Show each inline color sample without the translucent light rim. */
+  html:root [data-hex-color-swatch] {border:0!important}
+  /* Web links, app links and inline file references use different renderers. */
+  html:root :is([data-turn-transcript],[data-message-author-role],[class*="markdown"]) {
+    --link-primary-text-color:var(--k-mint)!important;
+    --link-primary-text-color-hover:var(--k-mint)!important;
+    --color-text-accent:var(--k-mint)!important;
+  }
+  html:root :is([data-turn-transcript],[data-message-author-role],[class*="markdown"])
+    :is(a[href],[role="link"],[data-prompt-link-href],[data-file-reference],.text-link-primary,button.text-accent),
+  html:root :is([data-turn-transcript],[data-message-author-role],[class*="markdown"])
+    :is(a[href],[role="link"],[data-prompt-link-href],[data-file-reference],.text-link-primary,button.text-accent) :is(span,svg,strong,code) {
+    --inline-mention-underline:none!important;
+    --inline-mention-color:var(--k-mint)!important;
+    color:var(--k-mint)!important;
+    font-weight:inherit!important;
+    text-decoration-line:none!important;
+  }
+  html:root :is([data-turn-transcript],[data-message-author-role],[class*="markdown"])
+    :is(a[href],[role="link"],[data-prompt-link-href],[data-file-reference],.text-link-primary,button.text-accent):focus-visible {
+    outline:1px solid var(--k-mint)!important;outline-offset:2px;
+  }
+  /* In assistant text, drop only the generic folded-page glyph, not other file types.
+     A table cell may lay the same mention out as an icon column plus a label. */
+  html:root :is([data-turn-response="answer"],[data-turn-response="commentary"],[data-message-author-role="assistant"])
+    [data-file-reference] [data-layout="inline-flow"]:has(> span:first-child:not(:only-child) > svg[data-user-message-file-icon="workspace"][viewBox="0 0 10 10"] > path[fill-rule="evenodd"]:only-child) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html:root :is([data-turn-response="answer"],[data-turn-response="commentary"],[data-message-author-role="assistant"])
+    [data-file-reference] [data-layout="inline-flow"]:has(> span:first-child:not(:only-child) > svg[data-user-message-file-icon="workspace"][viewBox="0 0 10 10"] > path[fill-rule="evenodd"]:only-child) > span:first-child {display:none!important}
+  html:root :is([data-turn-transcript],[class*="markdown"]) pre {background-color:#232323!important;border-color:#444!important}
+  html:root [data-app-shell-frame] [data-orientation="horizontal"] :is(button,[role="menuitem"]):not(:disabled,[aria-disabled="true"]),
+  html:root aside.app-shell-left-panel :is([data-app-action-sidebar-thread-row],[data-thread-title],[data-sidebar-destination],[data-app-action-sidebar-section-toggle],.sidebar-item,[data-interactive-row-button],button:not(:disabled,[aria-disabled="true"]) svg),
+  html:root :is([data-codex-composer-root],[data-composer-body]) :is([data-composer-navigation-target],[data-composer-navigation-target] :is(span,svg),button.no-drag svg.text-default) {
+    color:var(--k-ink)!important;
+  }
+
+  /* Square the native clipping layer, editor body and ring together. */
+  html:root [data-composer-surface-variant]:has([data-composer-body]) {
+    border-radius:0!important;
+    --composer-layout-surface-background:var(--k-input)!important;
+    --composer-layout-surface-fill:var(--k-input)!important;
+    --composer-layout-surface-shadow:0 3px 12px rgb(0 0 0 / 12%)!important;
+  }
+  html:root :is([data-composer-body],.composer-surface-chrome:not(:has([data-composer-body]))) {
+    position:relative!important;
+    border-radius:0!important;
+    background-color:var(--k-input)!important;
+  }
+  html:root [data-composer-surface-variant]:has([data-composer-body]):not([class*="HomeComposer-"]) > [data-composer-body]:not([class*="ComposerSurface-"]) {
+    background-color:transparent!important;
+  }
+  html:root :is([data-composer-body],.composer-surface-chrome:not(:has([data-composer-body])))::after {
+    content:""!important;position:absolute!important;inset:0!important;
+    pointer-events:none!important;z-index:2!important;box-sizing:border-box!important;
+    border-radius:0!important;
+    /* Four thin strips; no full-surface mask over the text editor. */
+    --k-edge:1.6px;
+    background:
+      var(--k-band) top / 100% var(--k-edge) no-repeat,
+      var(--k-band) bottom / 100% var(--k-edge) no-repeat,
+      linear-gradient(var(--k-red) 0 0) left / var(--k-edge) 100% no-repeat,
+      linear-gradient(var(--k-green) 0 0) right / var(--k-edge) 100% no-repeat!important;
+    mask:none!important;
+  }
+  html:root :is([data-codex-composer-root],[data-composer-body]) button:has(svg.icon-primary-action):not(:disabled) {
+    color:var(--k-ink)!important;background-color:#484848!important;
+  }
+  html:root :is([data-codex-composer-root],[data-composer-body]) button:has(svg.icon-primary-action):not(:disabled):hover {background-color:#525252!important}
+
+  /* Enabled send, queue, and steer actions. Never recolor stop, voice, or disabled states. */
+  html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input])
+    button.size-token-button-composer:is(
+      [aria-label="发送"],[aria-label="发送消息"],[aria-label="排队"],[aria-label="引导"],
+      [aria-label="傳送"],[aria-label="傳送訊息"],[aria-label="加入佇列"],[aria-label="引導"],
+      [aria-label="Send" i],[aria-label="Send message" i],[aria-label="Queue" i],[aria-label="Steer" i]
+    ):not(:disabled,[aria-disabled="true"],[aria-busy="true"],[data-composer-voice-start="true"]) {
+    background-color:var(--k-mint)!important;
+    color:#161616!important;
+  }
+  html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input])
+    button.size-token-button-composer:is(
+      [aria-label="发送"],[aria-label="发送消息"],[aria-label="排队"],[aria-label="引导"],
+      [aria-label="傳送"],[aria-label="傳送訊息"],[aria-label="加入佇列"],[aria-label="引導"],
+      [aria-label="Send" i],[aria-label="Send message" i],[aria-label="Queue" i],[aria-label="Steer" i]
+    ):not(:disabled,[aria-disabled="true"],[aria-busy="true"],[data-composer-voice-start="true"]) svg {color:inherit!important}
+  html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input])
+    button.size-token-button-composer:is(
+      [aria-label="发送"],[aria-label="发送消息"],[aria-label="排队"],[aria-label="引导"],
+      [aria-label="傳送"],[aria-label="傳送訊息"],[aria-label="加入佇列"],[aria-label="引導"],
+      [aria-label="Send" i],[aria-label="Send message" i],[aria-label="Queue" i],[aria-label="Steer" i]
+    ):not(:disabled,[aria-disabled="true"],[aria-busy="true"],[data-composer-voice-start="true"]):hover {
+    background-color:color-mix(in srgb,var(--k-mint) 89%,white)!important;
+  }
+  html:root [data-composer-trailing-controls] .flex.items-center:has(
+    > :is([data-dictation-button],[data-rgby-mic]):not([data-rgby-mini-mic]):first-child + button.size-token-button-composer:last-child
+  ) {column-gap:6.4px!important}
+  html:root [data-composer-trailing-controls] .flex.items-center.ms-2:has(
+    > :is([data-dictation-button],[data-rgby-mic]):not([data-rgby-mini-mic]):first-child + button.size-token-button-composer:last-child
+  ) {margin-inline-start:1.6px!important}
+
+  /* The snippet rotates recent conversations; plain CSS follows row position. */
+  html:root aside [role="list"] > [role="listitem"]:not([data-rgby-tone]):nth-child(4n+1 of [role="listitem"]),
+  html:root aside [data-rgby-tone="red"] {--row-accent:var(--k-red);--row-depth:33%}
+  html:root aside [role="list"] > [role="listitem"]:not([data-rgby-tone]):nth-child(4n+2 of [role="listitem"]),
+  html:root aside [data-rgby-tone="blue"] {--row-accent:var(--k-blue);--row-depth:33%}
+  html:root aside [role="list"] > [role="listitem"]:not([data-rgby-tone]):nth-child(4n+3 of [role="listitem"]),
+  html:root aside [data-rgby-tone="yellow"] {--row-accent:var(--k-yellow);--row-depth:25%}
+  html:root aside [role="list"] > [role="listitem"]:not([data-rgby-tone]):nth-child(4n+4 of [role="listitem"]),
+  html:root aside [data-rgby-tone="green"] {--row-accent:var(--k-green);--row-depth:28%}
+  html:root aside :is([data-app-action-sidebar-thread-row],[data-sidebar-archive-thread-id],[data-sidebar-archive-chatgpt-id]) {
+    --row-color:var(--row-accent,#AAA);
+    --row-fill:color-mix(in srgb,var(--row-color) var(--row-depth,25%),var(--k-shell));
+    background-color:transparent!important;
+    box-shadow:none!important;
+  }
+  /* Only the active conversation stays lit. */
+  html:root aside :is([data-app-action-sidebar-thread-row],[data-sidebar-archive-thread-id],[data-sidebar-archive-chatgpt-id]):is(
+    :hover,:focus-visible,[aria-current="page"],[data-app-action-sidebar-thread-active="true"],[data-rgby-peer]
+  ) {
+    background-color:var(--row-fill)!important;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html:root aside :is([data-app-action-sidebar-thread-row],[data-sidebar-archive-thread-id],[data-sidebar-archive-chatgpt-id]) {transition:background-color 100ms ease-out!important}
+  }
+
+  /* Native controls and portals, including elements inserted after startup.
+     Exempt circular controls by role/class, not by measuring live geometry. */
+  html:root body :where(div,span,a,button,section,article,aside,main,nav,header,footer,form,
+    label,dialog,details,summary,ul,ol,li,figure,blockquote,pre,code,kbd,table,th,td,input,textarea,
+    select,img,video,canvas,[role="menuitem"],[role="tooltip"],[class*="rounded-"]):not(:where(
+      [data-pill][data-uniform],img.rounded-full,[role="radio"],input[type="radio"],
+      [data-control-group]:not(:has(> :nth-child(2))),button.button-toolbar.aspect-square,
+      [data-dictation-button],[data-composer-navigation-target="add-context"],
+      .rounded-full:is(.aspect-square,[class^="size-"],[class*=" size-"],.w-8.h-8,.w-8.h-full),
+      [style*="border-radius: 50%;"],[style*="border-radius:50%;"]
+    )) {
+    border-radius:0!important;
+  }
+  html:root body :is(button,[data-control-group],[data-interactive-row-button],blockquote,.sidebar-item)::before,
+  html:root body :is(button,[data-control-group],[data-interactive-row-button],blockquote,.sidebar-item)::after {
+    border-radius:inherit!important;
+  }
+  html:root button[role="switch"] > span > span[class*="--switch-thumb-color"],
+  html:root [data-user-message-bubble],
+  html:root [data-message-image],
+  html:root [data-message-image] img,
+  html:root [data-local-conversation-user-anchor] [data-thread-navigation-content] :is(button:has(> img.object-cover),img.object-cover),
+  html:root [data-composer-attachments] :is(img.object-cover,button:has(> img.object-cover),.composer-attachment-surface.overflow-hidden:has(img),.composer-attachment-surface.pointer-events-none),
+  html:root img.composer-attachment-surface.object-cover {
+    border-radius:0!important;
+  }
+
+  /* Persistent working timer: outline and moving trace both use currentColor. */
+  html:root [role="timer"] > .text-persistent[aria-hidden="true"] {
+    color:var(--k-mint)!important;
+  }
+
+  /* Only recolor the selected power range and its label, not the white thumb or the composer border. */
+  html:root [data-model-picker-power-slider] {
+    --blue-400:var(--k-mint)!important;
+    --color-persistent-solid:var(--k-mint)!important;
+  }
+  /* Ultra and Persistent paint gradients over the mint range. Expose the same
+     fill in both renderers, leaving the thumb, particle layer and clip intact. */
+  html:root [data-model-picker-power-slider] [data-persistent="true"][class*="Gradient-"],
+  html:root [data-model-picker-power-slider] [data-highlighted="true"] [class*="Gradient-"],
+  html:root [data-model-picker-power-slider] [class*="MaxEffects-"] [class*="Mask-"],
+  html:root [data-model-picker-power-slider-orbit-field] [class*="TintedMask-"] {
+    opacity:0!important;
+  }
+  /* Both power controls (drag handle and infinity) share this thumb. */
+  html:root [data-model-picker-power-slider] :is([class^="Thumb-"],[class*=" Thumb-"]) {
+    border-radius:0!important;
+  }
+  html:root [data-model-picker-power-slider] :is([class^="Range-"],[class^="Fill-"]) {
+    background:var(--k-mint)!important;
+  }
+  html:root [data-model-picker-view-toggle] [class*="ViewToggleEffortLabel-"]:not([data-power-disabled="true"]) {
+    color:var(--k-mint)!important;
+  }
+  html:root :is([class*="FastModeToggle-"],[class*="FastModeToggleContent-"],[class*="FastModeToggleContent-"] svg,
+    [class*="ViewToggleModelLabel-"],[class*="ViewToggleIcon-"],
+    [class*="ResetToDefault-"]:not([data-disabled],[aria-disabled="true"])) {
+    color:var(--k-ink)!important;
+  }
+
+  /* The visible capitals in Source Han Serif sit below the line box centre. */
+  html:root :is([data-codex-composer-root],[data-composer-body]) [role="img"][aria-label*="%"]:has(> svg > circle[stroke-dasharray="100"][stroke-dashoffset]) {
+    translate:0 .75px!important;
+  }
+
+  /* Match unread dots to the message text, not the global accent. */
+  html:root aside :is([data-app-action-sidebar-thread-row],[data-sidebar-archive-thread-id],[data-sidebar-archive-chatgpt-id]) .rounded-full.bg-unread {
+    background-color:var(--k-ink)!important;
+  }
+
+  /* The selection toolbar paints its back plate separately from its logical
+     start/end button corners. Clear both, including the native hover layer. */
+  html:root [data-selection-popup] > [data-selection-popup-surface],
+  html:root [data-selection-popup="actions"] [role="presentation"],
+  html:root [data-selection-popup="actions"] [role="presentation"] > :is(button,[role="button"]),
+  html:root [data-selection-popup="actions"] [role="presentation"] > :is(button,[role="button"])::before,
+  html:root [data-selection-popup="actions"] [role="presentation"] > :is(button,[role="button"])::after {
+    --segment-edge-radius:0px!important;
+    border-radius:0!important;
+    border-start-start-radius:0!important;
+    border-end-start-radius:0!important;
+    border-start-end-radius:0!important;
+    border-end-end-radius:0!important;
+  }
+
+  /* The selection editor sets all three properties inline, below the app shell. */
+  html:root [data-selected-text-annotation-editor],
+  html:root [data-selected-text-annotation-editor] :is(form,[style*="--font-sans"],[data-browser-comment-editor-surface]) {
+    --font-sans:var(--k-ui)!important;
+    --font-ui-family:var(--k-ui)!important;
+    font-family:var(--k-ui)!important;
+  }
+  html:root [data-selected-text-annotation-editor] :is(button,textarea,input,[contenteditable="true"],[role="textbox"]) {
+    font-family:var(--k-ui)!important;
+  }
+
+
+  /* One-line context meter. No UI replacement without verified usage counts. */
+  html:root #rgby-usage-tooltip {
+    position:fixed;z-index:2147483647;pointer-events:none!important;
+    width:max-content;max-width:calc(100vw - 12px);box-sizing:border-box;
+    white-space:nowrap;user-select:none;margin:0;padding:.42em .78em;
+    background:#262626;color:var(--k-ink);border:1px solid #414141;
+    border-radius:0;box-shadow:0 3px 10px #0003;
+    font-family:var(--k-ui)!important;font-weight:400;line-height:1.45;
+    font-variant-numeric:tabular-nums;letter-spacing:normal;
+  }
+  /* Only swap tooltips if the native counter supplies matching exact counts. */
+  html:root [data-rgby-meter] > [role="img"],
+  html:root [data-rgby-meter] > [role="img"] * {pointer-events:none!important}
+
+  html:root [data-rgby-profile] {font-size:0!important}
+  html:root [data-rgby-profile]::after {
+    content:attr(data-rgby-profile);font-size:var(--text-base,14px);color:var(--k-ink);
+  }
+}
+
+html:root [data-rgby-letters] {display:none}
+@media (forced-colors:none) and (prefers-reduced-motion:no-preference) {
+  /* The client crossfades two labels in one grid cell. Let its animations
+     finish, but never paint the retired label on top of the active one. */
+  html:root [data-live-response-surface] [data-activity-text-slot] [data-activity-outgoing] {
+    opacity:0!important;
+  }
+  /* Nonessential motion is restricted to this decorative copy. */
+  html:root [data-activity-text-slot] [data-rgby-thinking]:has(> [data-rgby-letters]) {
+    position:relative;
+    min-inline-size:6em;
+    -webkit-text-fill-color:transparent!important;
+  }
+  html:root [data-rgby-thinking]:has(> [data-rgby-letters]) > [class*="cadencedShimmerSweep-"] {
+    visibility:hidden!important;
+  }
+  html:root [data-rgby-thinking] > [data-rgby-letters] {
+    display:flex;
+    position:absolute;
+    inset:0 auto 0 0;
+    width:max-content;
+    white-space:nowrap;
+    font-family:var(--k-ui)!important;
+    letter-spacing:normal;
+    pointer-events:none;
+    user-select:none;
+  }
+  html:root [data-rgby-letters] > [data-rgby-glyph] {
+    display:block;
+    flex:0 0 auto;
+    -webkit-text-fill-color:var(--k-ink)!important;
+    animation:rgby-glyph-lift 1.5s ease-in-out var(--k-delay,0ms) infinite both!important;
+  }
+  html:root [data-rgby-glyph]::before {content:attr(data-rgby-glyph)}
+  @keyframes rgby-glyph-lift {
+    0%,26%,100% {transform:translateY(0)}
+    13% {transform:translateY(-.12em)}
+  }
+}
+
+@media (forced-colors:none) {
+  /* Explicit opt-in: collapse only the label, retaining the control and its focus/hover feedback. */
+  html:root :is([data-composer-navigation-target="permissions"],[data-testid="composer-mode-chip"]):not(:hover,:focus-within,[aria-expanded="true"]) [data-rgby-quiet-label] {
+    position:absolute!important;inline-size:1px!important;min-inline-size:0!important;block-size:1px!important;
+    padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;
+  }
+}

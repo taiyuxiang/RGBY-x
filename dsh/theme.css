@@ -1,0 +1,428 @@
+/* RGBY-x / RGBY-DSH · Blue #4D6BFE. DeepSeek Harness desktop host plugin. */
+
+/* Half-bold becomes regular, as in the other two windows; bold stays bold. */
+html:root body[data-ds-dark-theme] {
+  --k-red:#FF4D3D; --k-yellow:#FFD22E; --k-green:#22D37E; --k-blue:#2E8BFF;
+  --k-shell:#1A1A1A; --k-panel:#262626; --k-raised:#2E2E2E; --k-input:#363636; --k-ink:#E1E1E1;
+  --k-accent:#4D6BFE;
+  --k-accent-ink:color-mix(in srgb,var(--k-accent) 68%,#FFF);
+  --k-accent-row:color-mix(in srgb,var(--k-accent) 34%,var(--k-shell));
+  --k-band:linear-gradient(90deg,var(--k-red) 0% 25%,var(--k-blue) 25% 50%,var(--k-yellow) 50% 75%,var(--k-green) 75% 100%);
+
+  --dsw-font-family:"RGBY Dash","RGBY UI","Open Sans","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",serif!important;
+  --ds-font-family-code:"RGBY Mono","JetBrains Mono","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",monospace!important;
+  --dsw-font:var(--dsw-font-family)!important;
+  --dsh-font-family-text-default:var(--dsw-font-family)!important;
+  --dsh-font-family-text:var(--dsw-font-family)!important;
+  --dsw-font-mono:var(--ds-font-family-code)!important;
+  --dsh-font-mono:var(--ds-font-family-code)!important;
+  --dsh-font-family-code-default:var(--ds-font-family-code)!important;
+  font-family:var(--dsw-font-family)!important;
+  /* surfaces */
+  --dsh-boot-bg:var(--k-shell)!important;
+  --dsw-alias-bg-base:var(--k-shell)!important;
+  --dsw-alias-bg-layer-1:var(--k-shell)!important;
+  --dsw-alias-bg-layer-2:var(--k-panel)!important;
+  --dsw-alias-bg-layer-3:var(--k-raised)!important;
+  --dsw-alias-bg-module-platform:var(--k-panel)!important;
+  --dsw-alias-card-fill:var(--k-panel)!important;
+  --dsw-alias-card-fill-hover:var(--k-raised)!important;
+  --dsw-specific-input-major:var(--k-input)!important;
+  --dsw-specific-sidebar-fill:var(--k-shell)!important;
+  --dsw-specific-sidebar-tint:transparent!important;
+  --dsw-specific-sidebar-wash-top:transparent!important;
+  --dsw-specific-sidebar-wash-bottom:transparent!important;
+  --dsw-specific-sidebar-nav-item-active:#3A3A3A!important;
+  --dsw-specific-sidebar-nav-item-active-accent:var(--k-accent-row)!important;
+  --dsw-alias-label-primary:var(--k-ink)!important;
+  /* accent */
+  --dsw-alias-button-primary-fill:var(--k-accent)!important; --dsw-alias-button-primary-hover:color-mix(in srgb,var(--k-accent) 84%,#FFF)!important; --dsw-alias-label-primary-foreground:#FFF!important;
+  --dsw-static-deepseek-500:var(--k-accent)!important;
+  --dsw-static-deepseek-450:var(--k-accent)!important;
+  --dsw-static-deepseek-400:var(--k-accent-ink)!important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color:var(--k-accent)!important;
+  --dsw-alias-state-business-primary:var(--k-accent-ink)!important;
+  --dsw-alias-link:var(--k-accent-ink)!important;
+  --dsw-alias-button-info-fill:var(--k-accent)!important;
+  --dsw-alias-button-info-hover:color-mix(in srgb,var(--k-accent) 84%,#FFF)!important;
+  --dsw-alias-trajectory-accent:var(--k-accent)!important;
+  --dsw-alias-bg-document-selection:color-mix(in srgb,var(--k-accent) 40%,transparent)!important;
+  --dsw-focus-ring-color:var(--k-accent-ink)!important;
+  /* switched on or picked: switches, marks, upload bars; the chosen card's edge; the tinted chips (plan mode, this device) */
+  --dsw-alias-brand-primary:var(--k-accent)!important;
+  --dsw-alias-border-selected:var(--k-accent)!important; --dsw-alias-appearance-selected-border:var(--k-accent)!important;
+  --dsw-alias-state-business-tertiary:var(--k-accent-row)!important;
+  /* scroll bars: the greys of the other two themes */
+  --dsw-alias-scrollbar-bg-l1:#696969!important; --dsw-alias-scrollbar-hover-l1:#8A8A8A!important;
+  --dsw-alias-scrollbar-bg-l2:#696969!important; --dsw-alias-scrollbar-hover-l2:#8A8A8A!important;
+  /* square corners: every size of the shared scale */
+  --dsw-radius-xs:0px!important; --dsw-radius-sm:0px!important; --dsw-radius-md:0px!important;
+  --dsw-radius-lg:0px!important; --dsw-radius-xl:0px!important; --dsw-radius-panel:0px!important;
+  --dsw-corner-shape:round!important;
+  background-color:var(--k-shell)!important;
+  color:var(--k-ink);
+}
+@media screen and (forced-colors:none) {
+  /* Corners that do not come from the scale. What is round on purpose stays round: switches, radio marks, spinners, dots, avatars, progress rings. */
+  html:root body[data-ds-dark-theme] *:not(
+    [role="switch"],[role="switch"] *,[role="radio"],[role="progressbar"],input[type="radio"],input[type="range"],svg *,
+    [class*="pinner"],[class*="vatar"],[class*="Dot"],[class*="_dot"],[class*="ead"],[class*="humb"],[class*="ing_"],[class*="_ring"],[class*="eter"],[class*="oggle"],[class*="witch"]
+  ) {border-radius:0!important}
+  html:root body[data-ds-dark-theme] *:is(::before,::after) {border-radius:0!important}
+  /* The message box: the four-colour edge of the other two themes, drawn as four thin strips above the card. */
+  html:root body[data-ds-dark-theme] [data-composer-card] {
+    background-color:var(--k-input)!important;box-shadow:none!important;border-radius:0!important;
+    --dsw-elevation-stroke-color:transparent!important;
+  }
+  html:root body[data-ds-dark-theme] [data-composer-card]::after {
+    content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;z-index:2!important;box-sizing:border-box!important;
+    --k-edge:1.6px;
+    background:
+      var(--k-band) top / 100% var(--k-edge) no-repeat,
+      var(--k-band) bottom / 100% var(--k-edge) no-repeat,
+      linear-gradient(var(--k-red) 0 0) left / var(--k-edge) 100% no-repeat,
+      linear-gradient(var(--k-green) 0 0) right / var(--k-edge) 100% no-repeat!important;
+    mask:none!important;
+  }
+  /* The open page in the side bar and in lists: the accent, mixed into the shell as the other themes do with their row colour. */
+  html:root body[data-ds-dark-theme] :is(
+    [class*="_sessionRow"][class*="_selected"],[class*="_searchResultRow"][class*="_selected"],[class*="_rowActive"],[class*="_panelEntryActive"],[class*="_navCell"][class*="_active"],[class*="_entry"][aria-current="page"],
+    [class*="_row"][aria-current="page"],[class*="_row"][aria-current="true"],[class*="_item"][aria-current="page"],[class*="_item"][class*="_active"]
+  ) {background-color:#3A3A3A!important}
+  /* Selected tabs carry the accent, as the selected Code tab does in Claude. */
+  html:root body[data-ds-dark-theme] [role="tab"][aria-selected="true"] {color:var(--k-ink)!important;border-bottom-color:var(--k-accent)!important}
+  html:root body[data-ds-dark-theme] [role="tab"][aria-selected="true"]::after {background-color:var(--k-accent)!important}
+  html:root body[data-ds-dark-theme] ::selection {background-color:color-mix(in srgb,var(--k-accent) 45%,transparent)}
+}
+
+/* The message box, one row as in Codex and Claude. All measures are theirs: box 98 high with 13 around it, everything in the row on one line 22 above
+   the lower edge, plus 22 from the left, send 22 and microphone 56.4 from the right, and 20 from the microphone's middle to the model's last
+   letter. A hover background reaches 6 past its content; 2 stay free between two of them. */
+@media screen {
+  html:root body[data-ds-dark-theme] {--dsh-composer-side-clearance:13px!important;--dsh-composer-card-max-width:none!important}
+  html:root body[data-ds-dark-theme] [class*="_root"]:has(> [data-composer-card]) {
+    --dsh-composer-side-clearance:13px!important;--dsh-composer-card-max-width:none!important;
+    position:relative!important;padding:0 13px 13px!important;
+  }
+  html:root body[data-ds-dark-theme] [data-composer-card] {gap:0!important;padding-top:0!important;max-width:none!important;font-size:14px!important;line-height:22.75px!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] [data-composer-input] {min-height:62.3px!important;padding:13.7px 8px 3.1px 12.6px!important;caret-color:var(--k-ink)!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] [data-composer-input]:not([aria-haspopup]) + [class*="_placeholder"] {visibility:hidden!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] [class*="_placeholder"] {inset:13.7px 8px auto 12.6px!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] > [class*="_row"] {box-sizing:border-box!important;flex-wrap:nowrap!important;gap:12px!important;height:36px!important;padding:0 8px 8px!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] > [class*="_row"] :is([class*="_trailing"],[class*="_standardControls"]) {gap:0!important;min-width:0!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] > [class*="_row"] > [class*="_trailing"] {flex:0 1 auto!important}
+  /* plus, microphone */
+  html:root body[data-ds-dark-theme] [data-composer-card] :is(button[class*="_add"],[data-k75-mic]) {
+    display:grid;place-items:center;flex:none;box-sizing:border-box;width:28px!important;height:28px!important;margin:0;padding:0;border:0;color:var(--k-ink)!important;cursor:pointer;
+    background:transparent!important;transition:none!important;
+    &:hover:not(:disabled) {background:linear-gradient(#474747 0 0) center / 24px 24px no-repeat!important}
+    &:focus-visible {outline:2px solid var(--k-accent-ink);outline-offset:-2px}
+    &:disabled {opacity:.4;cursor:default}
+  }
+  html:root body[data-ds-dark-theme] [data-composer-card] button[class*="_add"] svg {width:16.4px;height:16.4px}
+  html:root body[data-ds-dark-theme] [data-composer-card] [data-k75-mic] {margin-right:6.4px!important}
+  html:root body[data-ds-dark-theme] [data-k75-mic] svg {width:16.8px;height:16.8px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+  /* send and stop */
+  html:root body[data-ds-dark-theme] [data-composer-card] button[class*="_primary"] {width:28px!important;height:28px!important;color:#fff!important;transition:none!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] button[class*="_primary"] + button[class*="_primary"] {margin-left:6.4px!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] button[class*="_primary"]:disabled:not([data-sending]) {opacity:1!important;background:#474747!important;color:#9a9a9a!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] button[class*="_primary"]:has(> svg > rect) {border-radius:50%!important;background:#474747!important;color:var(--k-ink)!important}
+  html:root body[data-ds-dark-theme] [data-composer-card] button[class*="_primary"] > svg > rect {rx:1.2px}
+  /* the model: name and level in one tone, the level never cut, no arrow */
+  html:root body[data-ds-dark-theme] [data-composer-card] [class*="_trailing"] button[class*="_trigger"][aria-haspopup="menu"] {
+    gap:4px!important;height:24px!important;max-width:min(420px,60cqw)!important;padding:0 6px!important;color:var(--k-ink)!important;font-size:13px!important;line-height:18px!important;font-weight:400!important;
+    & :is([class*="_triggerLabel"],[class*="_triggerCaption"]) {color:var(--k-ink)!important}
+    & [class*="_triggerCaption"] {flex:none!important}
+    /* The team setting is unchanged. Show the actual effort instead of its robot,
+       including compact mode. Keep a usable label when there is no effort. */
+    & > [class*="_teamIcon"], &[class*="_teamMode"] > [class*="_triggerIcon"] {display:none!important}
+    &[class*="_teamMode"] > [class*="_triggerCaption"],
+    &[class*="_teamMode"]:not(:has(> [class*="_triggerCaption"])) > [class*="_triggerLabel"] {display:block!important}
+    &[title*=" · xhigh" i] > [class*="_triggerCaption"] {
+      /* Do not let the hidden original label add a second baseline to the line box. */
+      font-size:0!important;line-height:0!important;
+      &::before {content:"xHigh";display:block;font-size:13px;line-height:18px;pointer-events:none}
+    }
+    & [class*="_chevron"] {display:none!important}
+    &:hover:not(:disabled) {background:#474747!important}
+  }
+  /* permission: put away, as in the other two; Settings still has it */
+  html:root body[data-ds-dark-theme] [data-composer-card] [data-slot="conversation.input.permission"] {display:none!important}
+  /* nothing under the box: DSH's strip there only holds the usage ring, and the user does not want it */
+  html:root body[data-ds-dark-theme] [data-composer-card] + [data-composer-dock] {display:none!important}
+}
+
+/* The same greys as in the other two windows: DSH's own carry a little blue. */
+html:root body[data-ds-dark-theme] {
+  --dsw-static-neutral-400:#A4A4A4!important;
+  --dsw-static-neutral-500:#828282!important;
+  --dsw-static-neutral-550:#676767!important;
+  --dsw-static-neutral-600:#555555!important;
+  --dsw-static-neutral-700:#3C3C3C!important;
+  --dsw-static-neutral-850:#212121!important;
+  --dsw-static-neutral-bluish-1000:#111111!important;
+  --dsw-static-neutral-bluish-100:#EEEEEE!important;
+  --dsw-static-neutral-bluish-150:#ECECEC!important;
+  --dsw-static-neutral-bluish-200:#E5E5E5!important;
+  --dsw-static-neutral-bluish-300:#D2D2D2!important;
+  --dsw-static-neutral-bluish-310:#D1D1D1!important;
+  --dsw-static-neutral-bluish-400:#B1B1B1!important;
+  --dsw-static-neutral-bluish-500:#9C9C9C!important;
+  --dsw-static-neutral-bluish-50:#FAFAFA!important;
+  --dsw-static-neutral-bluish-55:#F7F7F7!important;
+  --dsw-static-neutral-bluish-600:#858585!important;
+  --dsw-static-neutral-bluish-60:#FAFAFA!important;
+  --dsw-static-neutral-bluish-700:#656565!important;
+  --dsw-static-neutral-bluish-750:#454545!important;
+  --dsw-static-neutral-bluish-75:#F3F3F3!important;
+  --dsw-static-neutral-bluish-800:#363636!important;
+  --dsw-static-neutral-bluish-850:#2C2C2C!important;
+  --dsw-static-neutral-bluish-875:#232323!important;
+  --dsw-static-neutral-bluish-900:#1B1B1B!important;
+  --dsw-static-neutral-bluish-90:#F0F0F0!important;
+  --dsw-static-neutral-bluish-950:#151515!important;
+  --dsw-alias-bg-document-preview:#151515!important;
+  --dsw-alias-label-document-preview:#D2D2D2!important;
+  --dsw-alias-appearance-selected-fill:#454545!important;
+  --dsw-alias-bg-multi-select:#212121!important;
+  --dsw-alias-bg-overlay:#656565!important;
+  --dsw-alias-brand-primary-invert:#FAFAFA!important;
+  --dsw-alias-brand-text:#FAFAFA!important;
+  --dsw-alias-button-contrast-fill:#FAFAFA!important;
+  --dsw-alias-button-elevated-fill:#454545!important;
+  --dsw-alias-button-floating-fill:#2C2C2C!important;
+  --dsw-alias-button-floating-hover:#363636!important;
+  --dsw-alias-button-ghost-active-border:#858585!important;
+  --dsw-alias-button-ghost-active-fill:#454545!important;
+  --dsw-alias-button-ghost-active-hover:#656565!important;
+  --dsw-alias-button-primary-dimmed:#454545!important;
+  --dsw-alias-button-tool-bar-fill:rgb(85 85 85 / 0.5)!important;
+  --dsw-alias-button-tool-bar-hover:rgb(85 85 85 / 0.6)!important;
+  --dsw-alias-chart-system:#B1B1B1!important;
+  --dsw-alias-hovercard-bg:#2C2C2C!important;
+  --dsw-alias-hovercard-label-secondary:#D2D2D2!important;
+  --dsw-alias-hovercard-label-tertiary:#B1B1B1!important;
+  --dsw-alias-illustration-background:#2C2C2C!important;
+  --dsw-alias-illustration-backing:#454545!important;
+  --dsw-alias-illustration-detail:#858585!important;
+  --dsw-alias-illustration-inset:#454545!important;
+  --dsw-alias-illustration-shadow:#454545!important;
+  --dsw-alias-illustration-surface:#656565!important;
+  --dsw-alias-interactive-bg-hover-solid:#363636!important;
+  --dsw-alias-json-tree-hover:rgb(234 234 234 / 0.05)!important;
+  --dsw-alias-json-tree-icon:#9F9F9F!important;
+  --dsw-alias-json-tree-punctuation:#EAEAEA!important;
+  --dsw-alias-label-caption:#858585!important;
+  --dsw-alias-label-dimmed:#454545!important;
+  --dsw-alias-label-primary-bluish:#FAFAFA!important;
+  --dsw-alias-label-primary-dimmed:#EEEEEE!important;
+  --dsw-alias-label-primary-inverted:#363636!important;
+  --dsw-alias-label-secondary:#D2D2D2!important;
+  --dsw-alias-label-tertiary:#B1B1B1!important;
+  --dsw-alias-menu-icon:#EEEEEE!important;
+  --dsw-alias-markdown-citation:#363636!important;
+  --dsw-alias-markdown-code-block-banner:#2C2C2C!important;
+  --dsw-alias-markdown-code-block:#1B1B1B!important;
+  --dsw-alias-markdown-code-segment-selected:#363636!important;
+  --dsw-alias-markdown-code-segment-unselected:#1B1B1B!important;
+  --dsw-alias-markdown-placeholder:#2C2C2C!important;
+  --dsw-alias-markdown-tag:#2C2C2C!important;
+  --dsw-alias-state-idle-primary:#555555!important;
+  --dsw-alias-switch-thumb:#B1B1B1!important;
+  --dsw-alias-toast-bg:#454545!important;
+  --dsw-alias-tooltip-bg:#454545!important;
+  --dsw-specific-bubble-highlight:#454545!important;
+  --dsw-specific-bubble:#2C2C2C!important;
+  --dsw-specific-guide-hero:#3C3C3C!important;
+  --dsw-specific-login-input:#1B1B1B!important;
+  --dsw-menu-surface-fill:rgb(49 49 49 / 0.64)!important;
+  --dsw-alias-menu-group-header-fill:rgb(49 49 49 / 0.94)!important;
+  --dsw-specific-menu:rgb(49 49 49 / 0.64)!important;
+  --dsw-specific-selector:#363636!important;
+  --dsw-specific-tip:#363636!important;
+  --dsw-alias-onboarding-secondary-fill:#494949!important;
+  --dsw-alias-interactive-bg-hover:#333!important; --dsw-alias-interactive-bg-hover-solid:#333!important;
+  --dsw-specific-bubble:#262626!important; --dsw-specific-menu:var(--k-panel)!important; --dsw-menu-surface-fill:var(--k-panel)!important; --dsw-menu-backdrop-filter:none!important;
+  --dsw-alias-markdown-code-block:#232323!important; --dsw-alias-markdown-code-block-banner:#232323!important;
+  --dsw-alias-label-secondary:var(--k-ink)!important;
+}
+
+@media screen {
+  /* Side bar: every entry one kind of row. "New" is a row like the others, not a filled button. */
+  /* Only the expanded row has a text label. Leave the folded caption button
+     at DSH's native size and position, including its tooltip and drag boundary. */
+  html:root body[data-ds-dark-theme] button[class*="_newSession"]:has([class*="_newSessionContent"] > [class*="_newSessionLabel"]) {
+    justify-content:flex-start!important;height:32px!important;margin-inline:-1px!important;width:calc(100% + 2px)!important;padding:0 8px!important;gap:10px!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;font-weight:400!important;color:var(--k-ink)!important;
+    &:hover {background:#333!important}
+    & > [class*="_newSessionLabelMask"] {flex:1!important;justify-content:flex-start!important;text-align:start!important;margin:0!important;padding:0!important;position:static!important;transform:none!important;mask:none!important}
+    & [class*="_newSessionContent"] {display:flex!important;width:auto!important;justify-content:flex-start!important;gap:7px!important;transform:none!important}
+    & svg {width:16px;height:16px}
+  }
+  html:root body[data-ds-dark-theme] [class*="_folderActive"] {color:var(--k-ink)!important}
+  /* Conversations take turns with the four colours of the band; the open one and the one under the pointer show theirs. */
+  html:root body[data-ds-dark-theme] [role="tree"] {
+    & [class*="_groupSection"] > :nth-child(4n+2) {--row-accent:var(--k-red);--row-depth:33%}
+    & [class*="_groupSection"] > :nth-child(4n+3) {--row-accent:var(--k-blue);--row-depth:33%}
+    & [class*="_groupSection"] > :nth-child(4n+4) {--row-accent:var(--k-yellow);--row-depth:25%}
+    & [class*="_groupSection"] > :nth-child(4n+1) {--row-accent:var(--k-green);--row-depth:28%}
+    & [class*="_sessionRow"]:is(:hover,[aria-selected="true"]) {background-color:color-mix(in srgb,var(--row-accent,var(--k-accent)) var(--row-depth,34%),var(--k-shell))!important}
+  }
+  /* The marks beside a conversation: DSH has its own; the size, tone and place are those of the other two. */
+  html:root body[data-ds-dark-theme] [class*="_mark"]:is(button)::before {width:26px!important;border-radius:0!important;background:#e1e1e1!important;opacity:.2;transform:translateY(-50%) scaleX(.2308)!important}
+  html:root body[data-ds-dark-theme] button[class*="_markActive"]::before {opacity:.61!important}
+  html:root body[data-ds-dark-theme] button[class*="_markPreview"]::before {opacity:1!important;transform:translateY(-50%) scaleX(1)!important}
+  html:root body[data-ds-dark-theme] [class*="_frame"]:has(> [class*="_scroller"] > [class*="_marks"]) {left:16px!important}
+  html:root body[data-ds-dark-theme] [class*="_header"] [class*="_tabs"] [role="tab"] {font-weight:400!important}
+}
+/* Scroll bars: six pixels, one grey; the conversation's has a triangle at either end. */
+html:root body[data-ds-dark-theme] {--dsh-scrollbar-width:6px!important}
+html:root body[data-ds-dark-theme] [data-conversation-scroll] {
+  &::-webkit-scrollbar {width:10px!important;height:10px!important;background:transparent!important}
+  &::-webkit-scrollbar-track {background:transparent!important}
+  &::-webkit-scrollbar-corner {background:transparent!important}
+  &::-webkit-scrollbar-thumb {background:#696969!important;border:0 solid transparent!important;border-width:0 3.6px 0 .4px!important;border-radius:3.4px 6.6px 6.6px 3.4px / 3px!important;background-clip:padding-box!important;min-height:28px!important}
+  &::-webkit-scrollbar-thumb:hover {background-color:#8a8a8a!important}
+  &::-webkit-scrollbar-button {display:none!important}
+  &::-webkit-scrollbar-button:vertical:start:decrement {display:block!important;width:10px!important;height:11.2px!important;background:radial-gradient(circle at 1px 0.9px,#696969 .6px,#0000 1px) 2.4px 3.6px/2px 2px no-repeat,radial-gradient(circle at 0.94px 1.1px,#696969 .6px,#0000 1px) 0.8px 5.6px/2px 2px no-repeat,radial-gradient(circle at 1.06px 1.1px,#696969 .6px,#0000 1px) 4px 5.6px/2px 2px no-repeat,conic-gradient(from 138.97deg at 2.6px -0.829px,#0000,#696969 8deg 74.06deg,#0000 82.06deg) 0.8px 4px/5.2px 2.4px no-repeat,linear-gradient(#696969 .8px,#696969bf 0) 1.6px 6.4px/3.6px 1.2px no-repeat!important}
+  &::-webkit-scrollbar-button:vertical:end:increment {display:block!important;width:10px!important;height:20.8px!important;background:radial-gradient(circle at 1px 1.1px,#696969 .6px,#0000 1px) 2.4px 5.6px/2px 2px no-repeat,radial-gradient(circle at 0.94px 0.9px,#696969 .6px,#0000 1px) 0.8px 3.6px/2px 2px no-repeat,radial-gradient(circle at 1.06px 0.9px,#696969 .6px,#0000 1px) 4px 3.6px/2px 2px no-repeat,conic-gradient(from -41.03deg at 2.6px 3.229px,#0000,#696969 8deg 74.06deg,#0000 82.06deg) 0.8px 4.8px/5.2px 2.4px no-repeat,linear-gradient(#696969bf .4px,#696969 0) 1.6px 3.6px/3.6px 1.2px no-repeat!important}
+  &::-webkit-scrollbar-button:vertical:start:decrement:hover {background:radial-gradient(circle at 1px 0.9px,#8a8a8a .6px,#0000 1px) 2.4px 3.6px/2px 2px no-repeat,radial-gradient(circle at 0.94px 1.1px,#8a8a8a .6px,#0000 1px) 0.8px 5.6px/2px 2px no-repeat,radial-gradient(circle at 1.06px 1.1px,#8a8a8a .6px,#0000 1px) 4px 5.6px/2px 2px no-repeat,conic-gradient(from 138.97deg at 2.6px -0.829px,#0000,#8a8a8a 8deg 74.06deg,#0000 82.06deg) 0.8px 4px/5.2px 2.4px no-repeat,linear-gradient(#8a8a8a .8px,#8a8a8abf 0) 1.6px 6.4px/3.6px 1.2px no-repeat!important}
+  &::-webkit-scrollbar-button:vertical:end:increment:hover {background:radial-gradient(circle at 1px 1.1px,#8a8a8a .6px,#0000 1px) 2.4px 5.6px/2px 2px no-repeat,radial-gradient(circle at 0.94px 0.9px,#8a8a8a .6px,#0000 1px) 0.8px 3.6px/2px 2px no-repeat,radial-gradient(circle at 1.06px 0.9px,#8a8a8a .6px,#0000 1px) 4px 3.6px/2px 2px no-repeat,conic-gradient(from -41.03deg at 2.6px 3.229px,#0000,#8a8a8a 8deg 74.06deg,#0000 82.06deg) 0.8px 4.8px/5.2px 2.4px no-repeat,linear-gradient(#8a8a8abf .4px,#8a8a8a 0) 1.6px 3.6px/3.6px 1.2px no-repeat!important}
+}
+
+/* K75 composer icons. Use the same glyphs and scale as the two other clients.
+   Keep the original buttons and SVG nodes for input, accessibility and state changes. */
+@media screen and (forced-colors: none) {
+  @supports (clip-path: path(evenodd,"M0 0H1V1Z")) and selector(button:has(> svg)) {
+    html:root body[data-ds-dark-theme] [data-composer-card] > [class*="_row"] {
+      & :is(
+        button[class*="_add"][aria-haspopup="listbox"]:has(> svg[data-icon^="dsw-icon-plus-outline-"]),
+        button[data-k75-mic]:has(> svg),
+        button[class*="_primary"]:not([data-sending],[aria-busy="true"]):has(> svg:not([data-icon],[class*="_continueIcon"],[class*="_sendingSpinner"]) > path:only-child)
+      ) {
+        color-scheme:dark;
+        &[aria-haspopup="listbox"] { --k75-glyph: path("M8 1.9125c0.4125 0 0.75 0.3375 0.75 0.75v4.5875h4.5875c0.4125 0 0.75 0.3375 0.75 0.75 0 0.4125-0.3375 0.75-0.75 0.75h-4.5875v4.5875c0 0.4125-0.3375 0.75-0.75 0.75-0.4125 0-0.75-0.3375-0.75-0.75v-4.5875h-4.5875c-0.4125 0-0.75-0.3375-0.75-0.75 0-0.4125 0.3375-0.75 0.75-0.75h4.5875v-4.5875c0-0.4125 0.3375-0.75 0.75-0.75z"); }
+        &[data-k75-mic] {
+          --k75-glyph: path(evenodd,"M 12.39 8.941C 12.514 8.634 12.864 8.486 13.171 8.611C 13.478 8.735 13.626 9.085 13.502 9.392C 12.694 11.388 10.829 12.845 8.6 13.069V 14.667C 8.6 14.998 8.331 15.267 8 15.267C 7.669 15.267 7.4 14.998 7.4 14.667V 13.069C 5.171 12.845 3.307 11.388 2.499 9.392C 2.374 9.085 2.522 8.735 2.829 8.611C 3.136 8.487 3.486 8.634 3.611 8.941C 4.313 10.677 6.015 11.9 8.001 11.9C 9.986 11.9 11.687 10.677 12.39 8.941Z M 8 0.9C 9.804 0.9 11.267 2.363 11.267 4.167V 7.156C 11.267 8.96 9.804 10.423 8 10.423C 6.196 10.422 4.733 8.96 4.733 7.156V 4.167C 4.733 2.363 6.196 0.9 8 0.9ZM 8 2.1C 6.859 2.1 5.933 3.025 5.933 4.167V 7.156C 5.933 8.297 6.859 9.223 8 9.223C 9.141 9.223 10.066 8.297 10.066 7.156V 4.167C 10.066 3.025 9.141 2.1 8 2.1Z");
+          &:hover:not(:disabled) { background:radial-gradient(circle at center,#474747 11.5px,transparent 12px)!important }
+        }
+        &[class*="_primary"] {
+          --k75-glyph: path("M9.33467 16.6663V4.93978L4.6374 9.63704L4.1667 9.16634L3.69599 8.69661L9.52998 2.86263L9.63447 2.77767C9.8925 2.60753 10.2433 2.63564 10.4704 2.86263L16.3034 8.69661L16.3884 8.80111C16.5588 9.05922 16.5306 9.40982 16.3034 9.63704C16.0762 9.86414 15.7255 9.89242 15.4675 9.722L15.363 9.63704L10.6647 4.9388V16.6663C10.6647 17.0336 10.367 17.3314 9.99971 17.3314C9.63259 17.3312 9.33467 17.0335 9.33467 16.6663ZM4.6374 9.63704C4.3777 9.89674 3.95569 9.89674 3.69599 9.63704C3.43657 9.37744 3.43668 8.95628 3.69599 8.69661L4.6374 9.63704Z");
+          /* A 20px glyph must fit before scaling: the default 6px side pads leave only 16px. */
+          padding:0!important;
+          --k75-glyph-box: 20px;
+          --k75-glyph-scale: .8;
+          &:disabled {color:#a6a6a6!important}
+        }
+        & > svg {grid-area:1 / 1; visibility:hidden!important}
+        &::before {
+          content:""; display:block; grid-area:1 / 1; place-self:center;
+          width:var(--k75-glyph-box,16px); height:var(--k75-glyph-box,16px);
+          clip-path:var(--k75-glyph); scale:var(--k75-glyph-scale,1);
+          background:currentColor; pointer-events:none;
+        }
+      }
+    }
+  }
+}
+
+/* k75 lit | begin. A control that is on lights up in the accent, with white on it. Tabs, segments, open rows and pressed tool icons stay grey, as in the other two windows.
+   Switches are square, track and knob, as theirs are. */
+@media screen and (forced-colors:none) {
+  html:root body[data-ds-dark-theme] {
+    & button[role="switch"][class*="_switch"],& button[role="switch"][class*="_switch"] > [class*="_thumb"],& [class*="_controlTrack"] > [class*="_controlThumb"] {border-radius:0!important}
+    & [class*="_controlTrack"][data-on="true"] {background:var(--k-accent)!important}
+    & [class*="_controlTrack"][data-on="true"] > [class*="_controlThumb"] {background:#FFF!important}
+    & input:is([type="checkbox"],[type="radio"],[type="range"]) {accent-color:var(--k-accent)!important}
+    & [class*="_checkboxChecked"]::before {border-color:var(--k-accent)!important;background:var(--k-accent)!important}
+    & :is(button[class*="_pill"][aria-pressed="true"],[role="gridcell"][class*="_cell"][class*="_selected"],[role="option"][class*="_option"][class*="_selected"]:has(> [class*="_optionLabel"])) {
+      color:#FFF!important;background:var(--k-accent)!important;box-shadow:none!important;
+    }
+    & [class*="_tag"][data-tone="solid"] {color:#FFF!important;background:var(--k-accent)!important}
+    & button:is([class$="_save"],[class*="_save "]) {color:#FFF!important;background:var(--k-accent)!important;&:hover:not(:disabled) {background:var(--dsw-alias-button-primary-hover)!important}}
+  }
+}
+/* k75 lit | end */
+
+/* TX session alert | begin */
+dialog[aria-labelledby="tx-delete-heading"] {
+  --tx-fg: var(--dsw-alias-label-primary, CanvasText);
+  --tx-stroke: color-mix(in srgb, var(--tx-fg) 18%, transparent);
+  --tx-danger: #a3211b;
+  body[data-ds-dark-theme] & { --tx-danger: #ff9186; }
+  box-sizing: border-box;
+  width: min(348px, 100vw - 32px); max-width: none !important;
+  max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain;
+  margin: auto; padding: 19px 21px !important;
+  border: 1px solid var(--tx-stroke) !important;
+  border-radius: var(--dsw-radius-panel, 10px) !important;
+  background: var(--dsw-alias-bg-layer-2, Canvas) !important;
+  color: var(--tx-fg) !important;
+  box-shadow: 0 12px 44px rgb(0 0 0 / 30%) !important;
+  font: 400 14px/1.5 var(--dsw-font-family, system-ui) !important;
+  text-align: start;
+  &::backdrop { background: rgb(0 0 0 / 48%); backdrop-filter: blur(3px); }
+  & > strong { display: block; font-size: 16px; font-weight: 500; line-height: 24px; }
+  & > p { margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+
+  /* Only the confirmation has a name plus a warning. Keep the original
+     accessible label. In the error state show the real error heading. */
+  &:has(> p:not(:empty) + p) > strong {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  & > p:not(:empty):not(:last-of-type) {
+    font-size: 16px; font-weight: 500; line-height: 24px;
+    max-height: 3lh !important;
+    &::before { content: "删除「" / ""; }
+    &::after { content: "」？" / ""; }
+  }
+  & > p:last-of-type {
+    margin-top: 9px; max-height: none !important;
+    font-size: 13px !important; line-height: 21px !important;
+    color: color-mix(in srgb, var(--tx-fg) 82%, transparent);
+  }
+  & > p + p:last-of-type { max-inline-size: 18.6em; font-size: 14px !important; line-height: 22px !important; }
+  & > div { margin-top: 19px; gap: 8px !important; flex-wrap: wrap; }
+  & > div > button {
+    box-sizing: border-box;
+    min-height: 34px; min-width: 82px; padding: 5px 12px !important;
+    border: 1px solid var(--tx-stroke) !important;
+    border-radius: var(--dsw-radius-md, 6px) !important;
+    font: 400 14px/22px var(--dsw-font-family, system-ui) !important;
+    background: transparent !important; color: inherit !important;
+    &:hover:not(:disabled) { background: color-mix(in srgb, currentColor 8%, transparent) !important; }
+    &:focus:not(:focus-visible) { outline: none; }
+    &:focus-visible { outline: 1px solid var(--dsw-focus-ring-color, Highlight); outline-offset: -1px; }
+    &:disabled { cursor: progress !important; opacity: .65; }
+  }
+  & > div > button + button {
+    color: var(--tx-danger) !important; border-color: rgb(255 103 92 / 33%) !important;
+    background: rgb(255 77 61 / 7%) !important;
+    &:hover:not(:disabled) { background: rgb(255 77 61 / 16%) !important; }
+  }
+  & > div > button:active:not(:disabled) { background: color-mix(in srgb, currentColor 20%, transparent) !important; }
+  @media (max-height: 235px), (max-width: 310px) {
+    padding: 12px 14px !important;
+    & > div { margin-top: 12px; }
+  }
+  @media (max-height: 275px) {
+    & > p:not(:empty):not(:last-of-type) { max-height: 2lh !important; }
+  }
+  @media (max-height: 235px) and (max-width: 300px) {
+    & > p:not(:empty):not(:last-of-type) { max-height: 1lh !important; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    &::backdrop { backdrop-filter: none; background: rgb(0 0 0 / 66%); }
+  }
+  @media (forced-colors: active) {
+    & > div > button { border-color: ButtonText !important; }
+    & > div > button:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  }
+}
+/* TX session alert | end */
+
+@media screen {
+  html:root body[data-ds-dark-theme] :is(pre,code,kbd,samp,.cm-content,.cm-line) {
+    font-family:var(--ds-font-family-code)!important
+  }
+}

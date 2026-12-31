@@ -1,0 +1,45 @@
+[
+  {
+    "file": "RGBYUI.woff2",
+    "family": "RGBY UI",
+    "weight": "300 800",
+    "style": "normal",
+    "sha256": "644c363f582bfb12997c0486bee3e84d073d1dab9d2e5835a738fb00cf620478"
+  },
+  {
+    "file": "RGBYUI-Italic.woff2",
+    "family": "RGBY UI",
+    "weight": "300 800",
+    "style": "italic",
+    "sha256": "4de45aa24b619a1c55698cac355a169d1083bb23fcdcf9fd681c05d871347a4d"
+  },
+  {
+    "file": "RGBYMono.woff2",
+    "family": "RGBY Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "sha256": "24f945bb3b9c9436df5465882625319079ba86fe6cbc61e716ffa0ef0c2f2de1"
+  },
+  {
+    "file": "RGBYMono-Italic.woff2",
+    "family": "RGBY Mono",
+    "weight": "100 800",
+    "style": "italic",
+    "sha256": "e86bafe2fb8777387fa10ac4cd62187176e1e68c5c241803234f8936680dc1d5"
+  },
+  {
+    "file": "RGBYDash.woff2",
+    "family": "RGBY Dash",
+    "weight": "100 900",
+    "style": "normal",
+    "sha256": "10676f87830e2f42c05e381455ab7784bd2c222403d572f5ab111eb8dbc5260b",
+    "unicodeRange": "U+2014"
+  },
+  {
+    "file": "SourceHanSerifCN-VF.woff2",
+    "family": "RGBY Han",
+    "weight": "250 900",
+    "style": "normal",
+    "sha256": "808cb3203bb9cdd6b166a8a656a0c7608a7dc2a31c41c2cd0374550cae445471"
+  }
+]

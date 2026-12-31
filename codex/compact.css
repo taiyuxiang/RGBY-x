@@ -1,0 +1,73 @@
+/* RGBY-x · Optional cleaner Codex chrome. This file does not change access permissions.
+   The voice shortcut is hidden; dictation, send, queue, steer and stop remain native. */
+@media (forced-colors:none) {
+  /* Cover new and continuing chats in every locale; hide only the generated prompt, never the editor or its accessible label. */
+  html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) .ProseMirror :is(.placeholder,[data-empty-paragraph])[data-placeholder]::before {
+    content:none!important;
+  }
+
+/* Only reply-side annotation jump buttons, not source links or comment editors. */
+html:root :is([data-turn-response="answer"],[data-turn-response="commentary"],[data-message-author-role="assistant"]) button[type="button"][aria-label].cursor-interaction.align-baseline.text-link-primary.underline-offset-2[class~="hover:decoration-dashed"]:not([data-selection-popup] *,[data-selected-text-annotation-editor] *) {
+  display:none!important;
+}
+
+/* Only the empty composer's primary voice entry. The real send/stop/queue
+   controls remain entirely native. Keep the occupied slot, but not its action. */
+html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"]) {
+  position:relative!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  opacity:1!important;
+  transition:none!important;
+  animation:none!important;
+}
+html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"]) > * { display:none!important }
+html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"])::before,
+html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"])::after {
+  content:""!important;
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  pointer-events:none!important;
+  box-sizing:border-box!important;
+  inset:0!important;
+  margin:auto!important;
+  border:0!important;
+  transform:none!important;
+  animation:none!important;
+  box-shadow:none!important;
+}
+html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"])::before {
+  width:100%!important;
+  height:100%!important;
+  border-radius:50%!important;
+  background:#474747!important;
+}
+html:root :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"])::after {
+  width:49%!important;
+  height:49%!important;
+  background:#a6a6a6!important;
+  clip-path:polygon(46% 5%,54% 5%,91% 42%,91% 48%,86% 53%,80% 53%,56% 29%,56% 90%,53% 94%,47% 94%,44% 90%,44% 29%,20% 53%,14% 53%,9% 48%,9% 42%)!important;
+}
+
+/* Hide only the renewal star, not payment notices or billing settings.
+   The new-chat page has its own floating slot outside the conversation toolbar. */
+html:root [data-app-shell-control-edge] .gap-toolbar-action > div:has(
+  > div:only-child > .contents:only-child > [data-app-shell-floating-page-actions]:only-child
+  > [data-viewer-density]:only-child > [data-control-group]:only-child
+  > button.text-text-header-upgrade:only-child:not([aria-haspopup]) svg :is(path[d^="M10 1.39063c0.23438"], use[href*="sparkle-fill"])
+),
+html:root :is([data-app-shell-floating-page-actions],[data-app-shell-header-toolbar]) [data-control-group]:has(
+  > button.text-text-header-upgrade:only-child:not([aria-haspopup]) svg :is(path[d^="M10 1.39063c0.23438"], use[href*="sparkle-fill"])
+),
+html:root :is([data-app-shell-floating-page-actions],[data-app-shell-header-toolbar]) button.text-text-header-upgrade:not([aria-haspopup]):has(
+  svg :is(path[d^="M10 1.39063c0.23438"], use[href*="sparkle-fill"])
+) {
+  display:none!important;
+}
+  /* Keep the control and its text, including privileged access, visible and focusable. */
+  html:root [data-codex-composer-root] button[data-composer-navigation-target="permissions"] {
+    padding-inline:6px!important;
+  }
+  html:root [data-rgby-muted-chip] {display:none!important}
+}

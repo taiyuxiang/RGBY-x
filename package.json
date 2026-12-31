@@ -1,0 +1,18 @@
+{
+  "name": "rgby-x",
+  "version": "1.4.1",
+  "private": true,
+  "description": "Three independent RGBY desktop themes for Codex, Claude and DeepSeek Harness.",
+  "scripts": {
+    "test": "python -B build.py && python -B tests/check.py && python -B tests/test_bridge.py && npm run test:voice",
+    "test:voice": "node tests/voice.mjs && node tests/annotation.mjs && node tests/focus-suite.mjs && node tests/hour.mjs",
+    "test:google": "python -I -B tests/simulate_hour.py"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "rrweb-cssom": "0.8.0"
+  }
+}

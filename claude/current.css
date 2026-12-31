@@ -1,0 +1,604 @@
+/* RGBY-x / RGBY-Claude · Clay #D97757. */
+html[data-k75] {
+  --k-ui:"RGBY Dash","RGBY UI","Open Sans","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",serif;
+  --k-code:"RGBY Mono","JetBrains Mono","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",monospace;
+  --k-base:#1a1a1a; --k-card:#363636; --k-ink:#e1e1e1; --k-accent:#d97757;
+  --k-red:#ff4d3d; --k-blue:#2e8bff; --k-yellow:#ffd22e; --k-green:#22d37e;
+  --k-band:linear-gradient(90deg,var(--k-red) 0% 25%,var(--k-blue) 25% 50%,var(--k-yellow) 50% 75%,var(--k-green) 75% 100%);
+  --k-edge:1.6px;
+  --k75-send-path:path("M9.33467 16.6663V4.93978L4.6374 9.63704L4.1667 9.16634L3.69599 8.69661L9.52998 2.86263L9.63447 2.77767C9.8925 2.60753 10.2433 2.63564 10.4704 2.86263L16.3034 8.69661L16.3884 8.80111C16.5588 9.05922 16.5306 9.40982 16.3034 9.63704C16.0762 9.86414 15.7255 9.89242 15.4675 9.722L15.363 9.63704L10.6647 4.9388V16.6663C10.6647 17.0336 10.367 17.3314 9.99971 17.3314C9.63259 17.3312 9.33467 17.0335 9.33467 16.6663ZM4.6374 9.63704C4.3777 9.89674 3.95569 9.89674 3.69599 9.63704C3.43657 9.37744 3.43668 8.95628 3.69599 8.69661L4.6374 9.63704Z");
+}
+@media (forced-colors:none) {
+  html[data-k75],html[data-k75] :is(body,#root,.cds-root,[data-mode],[data-cds-ground],main,aside,[data-testid="sidebar"],[data-app-frame-sidebar],[role=dialog],[role=menu],.epitaxy-root,[data-chat-column]) {
+    color-scheme:dark!important;
+    --cds-gray-900:#1a1a1a!important; --cds-gray-850:#1a1a1a!important; --cds-gray-830:#242424!important;
+    --cds-surface-0:#1a1a1a!important; --cds-surface-1:#1a1a1a!important; --cds-surface-2:#242424!important;
+    --cds-surface-3:#303030!important; --cds-surface-popover:#262626!important; --cds-surface-panel:#1a1a1a!important;
+    --cds-page-bg:#1a1a1a!important; --cds-bg-ground:#1a1a1a!important;
+    --cds-text-primary:#e1e1e1!important; --cds-text-secondary:#c9c9c9!important; --cds-text-placeholder:#999!important;
+    --cds-text-muted:#999!important; --cds-border:#414141!important; --cds-bg-user-message:#242424!important;
+    --cds-text-accent:#ed9878!important; --cds-fill-accent:#d97757!important; --cds-fill-accent-hover:#ea8e70!important;
+    --cds-on-accent:#191919!important; --cds-fill-brand:#d97757!important; --cds-border-accent:#d97757!important;
+    --cds-text-git-added:#40c977!important; --cds-text-git-removed:#fa423e!important; --cds-text-pro:#ad7bf9!important;
+    --cds-text-link:#ed9878!important; --epitaxy-code-font-size:12px!important; --df-row-font:14px!important;
+    --cds-font-size-body:14px!important; --cds-font-size-prose:14px!important; --cds-font-size-code:12px!important;
+    --cds-font-sans:var(--k-ui)!important; --cds-font-sans-display:var(--k-ui)!important; --cds-font-voice:var(--k-ui)!important;
+    --cds-font-mono:var(--k-code)!important; --cds-font-mono-ui:var(--k-code)!important;
+    --font-ui:var(--k-ui)!important; --font-serif:var(--k-ui)!important; --font-claude-response:var(--k-ui)!important;
+    --font-ui-serif:var(--k-ui)!important; --font-sans-serif:var(--k-ui)!important;
+    --df-radius-card:0px!important; --cds-radius:0px!important;
+    --bg-000:0 0% 10%!important; --bg-100:0 0% 10%!important; --bg-200:0 0% 14%!important;
+    --text-000:0 0% 88%!important; --text-100:0 0% 88%!important;
+  }
+  html[data-k75] :is(body,main,aside,[data-testid=sidebar],[data-app-frame-sidebar],.epitaxy-chat-panel,[data-epitaxy-chat-column]){
+    background-color:var(--k-base)!important;color:var(--k-ink)!important
+  }
+  html[data-k75] :is([role=menu],[role=listbox],[role=dialog],[data-cds=Popup]){background-color:#262626!important;border-color:#414141!important;}
+  html[data-k75] :is(a[href], [role=link]):not(aside *,nav *,[data-nav-item],[data-row-key] *){color:#ed9878!important}
+  /* Keep reference links clickable and keyboard focus visible, without their underline. */
+  html[data-k75] :is([data-testid="assistant-message"],[data-transcript-row],.font-claude-response,.prose)
+    :is(a[href],[role="link"],[data-citation],[data-testid="citation"]):not(:where(aside *,nav *,[data-testid="sidebar"] *,[data-k75-card] *,[contenteditable="true"] *)),
+  html[data-k75] :is([data-testid="assistant-message"],[data-transcript-row],.font-claude-response,.prose)
+    :is(a[href],[role="link"],[data-citation],[data-testid="citation"]):not(:where(aside *,nav *,[data-testid="sidebar"] *,[data-k75-card] *,[contenteditable="true"] *)) :is(span,code,strong,em,u){
+    text-decoration:none!important;
+    text-decoration-line:none!important;
+    border-bottom-color:transparent!important;
+    border-block-end-color:transparent!important;
+    background-image:none!important;
+  }
+  /* Local file links in replies are buttons, not <a>: same colour as other links, no underline. */
+  html[data-k75] :is([data-testid="assistant-message"],[data-transcript-row],[data-transcript-tail],.font-claude-response,.prose)
+    :is(p,li,td,th,dd,dt,blockquote,h1,h2,h3,h4,h5,h6) :is(button,[role=button]):not(:where(aside *,nav *,[data-k75-card] *,[contenteditable="true"] *)),
+  html[data-k75] :is([data-testid="assistant-message"],[data-transcript-row],[data-transcript-tail],.font-claude-response,.prose)
+    :is(p,li,td,th,dd,dt,blockquote,h1,h2,h3,h4,h5,h6) :is(button,[role=button]):not(:where(aside *,nav *,[data-k75-card] *,[contenteditable="true"] *)) :is(span,code,strong,em,u){
+    color:#ed9878!important;
+    text-decoration:none!important;
+    text-decoration-line:none!important;
+    border-bottom-color:transparent!important;
+    border-block-end-color:transparent!important;
+    background-image:none!important;
+  }
+  html[data-k75] [data-testid="environment-row-model"] .text-pro {
+    color:var(--k-accent)!important
+  }
+  html[data-k75] ::selection{background:#8b4b36!important;color:white!important}
+  /* k75 selection band: Claude lays a band of its own (blue) under text selected in a conversation and hides the selection's own colour. The band also
+     stays while a note about the text is being written. Only that band is painted, in the selection's colour and as high as a line. */
+  html[data-k75] .epitaxy-selection-band-layer{opacity:1!important}
+  html[data-k75] .epitaxy-selection-band-layer>div{background-color:#8b4b36!important;box-shadow:0 -3.6px #8b4b36,0 3.6px #8b4b36!important}
+  html[data-k75] [data-epitaxy-live-selection]::selection,html[data-k75] [data-epitaxy-live-selection] ::selection{background-color:transparent!important}
+  html[data-k75] [data-epitaxy-live-selection] :is(img,diffs-container)::selection{background-color:#8b4b36!important}
+  html[data-k75] [data-epitaxy-anchored]::highlight(epitaxy-plan-selection-recolor-builtin){background-color:#8b4b36!important;color:white!important}
+  /* k75 selection band end */
+  html[data-k75] :is([data-testid=chat-input-send],[data-testid=send-button]):not(:disabled){background-color:#d97757!important;color:#161616!important}
+  html[data-k75] [data-k75-card]{
+    background:var(--k-card)!important; border-color:transparent!important;
+    box-shadow:0 3px 12px #0002!important;outline:none!important;isolation:isolate
+  }
+  html[data-k75] [data-k75-card] :is([data-cds=ChatComposerEditor],[data-cds=ChatComposerActions],[data-message-box],[contenteditable=true],textarea){background-color:transparent!important;color:var(--k-ink)!important}
+  html[data-k75] [data-k75-card]:focus-within{box-shadow:0 0 0 1px #d9775780,0 3px 12px #0003!important}
+  html[data-k75] [data-k75-card][data-k75-relative]{position:relative!important}
+  html[data-k75] [data-k75-card]::after{
+    content:""!important;display:block!important;position:absolute!important;inset:0!important;
+    pointer-events:none!important;z-index:25!important;opacity:1!important;transform:none!important;
+    border:0!important;box-shadow:none!important;mask:none!important;width:auto!important;height:auto!important;
+    background:var(--k-band) top/100% var(--k-edge) no-repeat,
+               var(--k-band) bottom/100% var(--k-edge) no-repeat,
+               linear-gradient(var(--k-red) 0 0) left/var(--k-edge) 100% no-repeat,
+               linear-gradient(var(--k-green) 0 0) right/var(--k-edge) 100% no-repeat!important
+  }
+  html[data-k75] [data-k75-tone=red]{--k-r:var(--k-red);--k-d:33%}
+  html[data-k75] [data-k75-tone=blue]{--k-r:var(--k-blue);--k-d:33%}
+  html[data-k75] [data-k75-tone=yellow]{--k-r:var(--k-yellow);--k-d:25%}
+  html[data-k75] [data-k75-tone=green]{--k-r:var(--k-green);--k-d:28%}
+  html[data-k75] [data-k75-tone]{
+    --k-fill:color-mix(in srgb,var(--k-r) var(--k-d),#1a1a1a);
+    background:transparent!important;box-shadow:none!important;
+  }
+  html[data-k75] [data-k75-tone]:is([data-k75-peer],:hover,:focus-visible,[aria-current]:not([aria-current=false]),[aria-selected=true],[data-selected]:not([data-selected=false]),[data-state=active],[data-active=true],[data-current]:not([data-current=false]),:has(:is([aria-current=page],[aria-current=true],[aria-selected=true],[data-current=true],[data-selected=true]))) {
+    background:var(--k-fill)!important;
+    --cds-fill-ghost-hover:transparent!important;--cds-bg-neutral-hover:transparent!important;
+  }
+}
+html[data-k75] body,html[data-k75] body *:not(svg,svg *,math,math *,[class*="katex"],.katex *,[class*="codicon"],[class*="material-symbol"],[data-icon],.xterm *,[class*="monaco-"] *) {
+  font-family:var(--k-ui)!important
+}
+html[data-k75] :is(aside,nav,[data-testid=sidebar],[data-app-frame-sidebar],[data-k75-card],[role=menu],[role=listbox],[data-cds=ChatComposerChin],button,[role=button],[data-message-box],input,textarea,[data-composer-placeholder],.font-claude-response,.font-user-message,.prose,[data-transcript-row],[data-perf-row],.ProseMirror,[contenteditable=true]),
+html[data-k75] :is(aside,nav,[data-testid=sidebar],[data-k75-card],[role=menu],[role=listbox],button,[role=button],.font-claude-response,.prose,[data-transcript-row],[data-perf-row],.ProseMirror) :is(p,span,label,li,a,textarea,button,input,[contenteditable=true]):not(.katex *,svg *,[data-icon]){font-size:14px!important}
+html[data-k75] :is(p,li,[contenteditable=true],textarea):not(.katex *){line-height:1.6!important}
+html[data-k75] body :is(pre,code,kbd,samp,pre *,code *,.cm-content,.cm-content *,.monaco-editor .view-line span):not([data-icon]){
+  font-family:var(--k-code)!important;font-size:12px!important
+}
+html:root[data-k75] body :is([data-testid*=model-selector],[data-testid*=model-picker],[data-testid*=model-name]) span:first-child,html:root[data-k75] body [data-slot="code-model"]{font-size:12px!important}
+html[data-k75] :is(input,textarea)::placeholder,html[data-k75] [data-placeholder]::before,html[data-k75] [data-composer-placeholder]{
+  font-family:var(--k-ui)!important;font-size:14px!important;color:#999!important
+}
+/* Keep the original shape only when it really is a circle; a wide rounded-full control is still a rectangle. */
+html[data-k75], html[data-k75] body,
+html[data-k75] body *:not(svg,svg *,math,math *,[data-k75-shape="probe"]),
+html[data-k75] body :not([data-k75-shape="probe"])::before,
+html[data-k75] body :not([data-k75-shape="probe"])::after {
+  border-radius:0!important;border-start-start-radius:0!important;border-start-end-radius:0!important;
+  border-end-start-radius:0!important;border-end-end-radius:0!important;
+}
+/* A layered !rounded-* utility otherwise beats even the unlayered theme reset. */
+@layer utilities {
+  html[data-k75] body [class*="!rounded-"]:not([data-k75-shape="probe"],[data-k75-shape~="disc"]) {
+    border-radius:0!important;
+  }
+}
+html[data-k75] body [data-k75-shape~="disc"],
+html[data-k75] body [data-k75-shape~="before"]::before,
+html[data-k75] body [data-k75-shape~="after"]::after,
+html[data-k75] body [data-k75-shape~="disc"]:is(button,[role=button],.cds-btn)::before,
+html[data-k75] body [data-k75-shape~="disc"]:is(button,[role=button],.cds-btn)::after,
+html[data-k75] body [data-k75-shape~="disc"] > :is(.cds-btn-back,.cds-btn-paint,[data-cds-part="paint"]),
+html[data-k75] body [data-k75-shape~="disc"] > * > :is(.cds-btn-paint,[data-cds-part="paint"]),
+html[data-k75] body [data-k75-shape~="disc"] > * > .cds-btn-paint::after {
+  border-radius:50%!important;
+}
+/* Context meter: the same 14px ring as the sidebar usage ring, not a squared-off bar. */
+html[data-k75] [data-testid="composer-context-meter"][data-k75-meter]{
+  height:14px!important;padding:0!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;overflow:visible!important;
+}
+html[data-k75] [data-testid="composer-context-meter"][data-k75-meter] > span{display:none!important}
+/* Hide only the bypass-permissions label. Other modes keep theirs, and the mode itself is untouched. */
+html[data-k75] [data-testid="composer-mode-chip"][data-k75-hide]{display:none!important}
+/* Sidebar session marks as Codex draws them: a speech bubble with an ellipsis while a session works, a small white dot once it
+   has finished and is unread. The waiting-for-you and error marks stay as Claude draws them. */
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) :is(li.sb-row,[data-row],[data-row-decoration],.sb-row-mark,.df-tail-mark) .status-dot[data-kind="running"]:not(.absolute>.status-dot),
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) :is(li.sb-row,[data-row],[data-row-decoration],.sb-row-mark,.df-tail-mark) .df-tab-dot-running{
+  width:14px!important;height:14px!important;border-radius:0!important;border:0!important;animation:none!important;opacity:1!important;
+  background:color-mix(in srgb,var(--cds-text-primary) 70%,transparent)!important;
+  clip-path:path(evenodd,"M3.489 7c0 0.459 0.383 0.842 0.842 0.842 0.47 0 0.842 -0.383 0.842 -0.842 0 -0.459 -0.372 -0.842 -0.842 -0.842 -0.459 0 -0.842 0.383 -0.842 0.842z M6.158 7c0 0.459 0.383 0.842 0.842 0.842 0.459 0 0.842 -0.383 0.842 -0.842 0 -0.459 -0.383 -0.842 -0.842 -0.842 -0.459 0 -0.842 0.383 -0.842 0.842z M8.827 7c0 0.459 0.372 0.842 0.842 0.842 0.459 0 0.842 -0.383 0.842 -0.842 0 -0.459 -0.383 -0.842 -0.842 -0.842 -0.47 0 -0.842 0.383 -0.842 0.842z M7 1.586c3.128 0 5.709 2.395 5.709 5.414 0 3.019 -2.581 5.414 -5.709 5.414 -1.061 0 -1.958 -0.317 -2.844 -0.722l-1.542 0.394c-0.416 0.109 -0.798 -0.263 -0.711 -0.678l0.328 -1.466c-0.448 -0.875 -0.941 -1.728 -0.941 -2.942 0 -3.019 2.581 -5.414 5.709 -5.414zM7 2.505c-2.669 0 -4.791 2.034 -4.791 4.495 0 0.995 0.394 1.652 0.897 2.636 0.066 0.12 0.077 0.252 0.055 0.383l-0.241 1.039 1.127 -0.284 0.098 -0.022c0.066 0 0.131 0 0.197 0.022l0.098 0.033 0.317 0.153c0.744 0.328 1.444 0.536 2.242 0.536 2.669 0 4.791 -2.034 4.791 -4.495 0 -2.461 -2.122 -4.495 -4.791 -4.495z")!important;
+}
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) :is(li.sb-row,[data-row],[data-row-decoration],.sb-row-mark,.df-tail-mark) .status-dot[data-kind="ready"]:not(.absolute>.status-dot){
+  width:8px!important;height:8px!important;border-radius:50%!important;background:var(--cds-text-primary)!important;
+}
+/* Session rows now draw that finished mark as a Pulse, like every other "new" dot. White as the text, not clay; yellow, red, green, hollow and running marks keep theirs. */
+html[data-k75] [data-cds="Pulse"]:not([class*="animate-pulse"]){--cds-fill-accent:var(--k-ink)!important}
+/* Ultracode: the theme's orange for words, the same as links, instead of violet. */
+html[data-k75] :is(.text-pro.font-medium:not([class*="bg-"]),[data-cds^="ModelSelector"] .text-pro){color:var(--cds-text-accent)!important}
+html[data-k75] .status-dot[data-kind="ready"]{background:var(--k-ink)!important}
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) :is([data-row-decoration],.sb-row-mark,.df-tail-mark) [data-cds="Pulse"][style*="--cds-fill-accent"]:not(.df-tab-dot-running,.absolute>.contents>*){
+  width:8px!important;height:8px!important;border-radius:50%!important;
+}
+/* Three dots read as "generating", so the row menu shows only on hover or keyboard focus, as a chevron. */
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) :is(li.sb-row,[data-row])>[data-row-controls] [aria-haspopup="menu"] [data-cds="Icon"]{
+  width:14px!important;height:14px!important;flex:none!important;color:transparent!important;fill:transparent!important;
+  font-size:0!important;background:var(--cds-text-secondary)!important;clip-path:path("M3 5 L7 9 L11 5 L12 6 L7 11 L2 6 Z")!important;
+}
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) :is(li.sb-row,[data-row])>[data-row-controls] [aria-haspopup="menu"] [data-cds="Icon"]>*{visibility:hidden!important}
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) [data-menu-at-rest]:is(li.sb-row,[data-row]):not(:hover,:has(:focus-visible),[data-menu-open],[data-action-at-rest]){--shown:0!important}
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) [data-menu-at-rest]:is(li.sb-row,[data-row]):not(:hover,:has(:focus-visible),[data-menu-open],[data-action-at-rest])>[data-row-controls]:not(:has([data-cds="Spinner"])){opacity:0!important;pointer-events:none!important}
+html[data-k75] :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar]) [data-menu-at-rest]:is(li.sb-row,[data-row]):not(:hover,:has(:focus-visible),[data-menu-open],[data-action-at-rest])>[data-row-decoration]{opacity:1!important;visibility:visible!important}
+/* Square the parts that mixed round and square: switch knobs and slider stops. Real circles elsewhere stay. Scrollbars stay Claude's own. */
+html[data-k75] body :is(.cds-switch,.cds-switch-knob,.cds-slider-stop):is([class]){border-radius:0!important}
+/* The account avatar at the foot of the sidebar takes the colour behind it. Its letter, or a photo, stays. */
+html[data-k75] :is([data-testid="user-menu-button"],.df-user-menu-btn) [data-cds="Avatar"]{background-color:transparent!important}
+/* No hint text in an empty message box, in Code and in Chat. Dictation writes "Listening" in the same spot, so that stays; so does a hint in a Chat box that is switched off. */
+html[data-k75] .epitaxy-prompt:not(:has([data-mic-is-stop],[aria-keyshortcuts="Shift+F10"][aria-pressed="true"])) [data-composer-placeholder],
+html[data-k75] [data-composer-card-holder]:not([data-dictating],:has(.epitaxy-prompt)) [data-composer-placeholder][aria-hidden="true"]:not(.opacity-60){visibility:hidden!important}
+/* The Chat/Code switch at the top: its selected half in the message box's grey, close to the other half. Other segmented controls keep theirs. */
+html[data-k75] :is(.df-app-switch,[data-compact-mode-switcher]){--cds-segmented-control-thumb:var(--k-card)!important;--seg-ring:var(--k-card)!important}
+/* Keep the send position visible while the text box is empty. The existing
+   disabled button remains disabled; nothing is inserted into the editor. */
+html[data-k75] body button:is([data-testid="chat-input-send"],[data-testid="code-prompt-send"],[data-resident-home],[data-cds="CommentComposer"] [data-cds-part="send"],[data-k75-action="send"]):disabled:not([aria-busy="true"],[data-cds-pending]) {
+  --_btn-disabled:#474747!important;
+  background:#474747!important;color:#a6a6a6!important;opacity:1!important;
+  &:not([data-k75-shape="probe"]) {border-radius:0!important}
+  & :is(.cds-btn-back,.cds-btn-paint,[data-cds-part="paint"]) {
+    border-radius:0!important;background:transparent!important;box-shadow:none!important
+  }
+  & [data-cds="Icon"] {color:inherit!important}
+}
+/* Chat stacks the voice and send slots. Leave inert in place, and keep any
+   visible dictation control beside the arrow rather than under it. */
+html[data-k75] [data-cds-part="send-slot"]:is([inert],[aria-hidden="true"]):has(
+  button[data-testid="chat-input-send"]:disabled:not([aria-busy="true"],[data-cds-pending])
+):not([data-dictating] *,[data-voice-call] *,[data-waveform] *,[data-box-idle] *,[data-busy] *,
+  [data-composer-card-holder]:has([data-k75-mic-state],[aria-keyshortcuts="Shift+F10"][aria-pressed="true"]) *
+):not(:has(
+  [data-testid="chat-input-stop"],[data-stop-arm],[data-stop-behind-send]
+)) {
+  visibility:visible!important;opacity:1!important;pointer-events:none!important;transition:none!important;
+  &:has(~ [data-cds-part="idle-slot"]:not([inert]) button:not([hidden],[data-k75-hide],.hidden,[hidden] *)) {
+    grid-column:2!important;margin-inline-start:8px!important
+  }
+}
+html[data-k75] [data-testid="code-prompt-trailing-controls"]:has([data-voice-in-seat]):not([data-mic-is-stop]):not(:has(
+  [data-testid^="code-prompt-stop"],[data-k75-mic-state],[aria-keyshortcuts~="Shift+F10" i][aria-pressed="true"]
+)) > [data-testid="code-prompt-send-cell"]:not(:has(> :not([inert]) button:enabled)) {display:grid!important}
+/* A standby arrow is paint only. Claude can leave a grid cell, remove it
+   entirely, or substitute a microphone for the arrow in a quote. */
+html[data-k75] [data-k75-idle-send]::after {
+  content:"";display:grid;place-items:center;flex:none;align-self:center;
+  width:var(--cds-h-control,28px);height:var(--cds-h-control,28px);
+  background:#474747;color:#a6a6a6;border-radius:0!important;
+  font:433.3 14px/1 var(--font-anthropicons,Anthropicons-Variable)!important;
+  font-feature-settings:"liga" 0;pointer-events:none!important;user-select:none!important;
+}
+html[data-k75] [data-k75-idle-send="cell"]::after {grid-area:1 / 1}
+html[data-k75] [data-k75-idle-send="row"]:has(button[data-k75-action="round"],[data-comment-dictate])::after {margin-inline-start:4px}
+html[data-k75] [data-cds="CommentComposer"] [data-cds-part="send-rest"][data-idle]:has(button[data-cds-part="send"]:disabled) {
+  visibility:visible!important;opacity:1!important;pointer-events:none!important
+}
+/* Round controls keep their native icons, including the square glyph inside Stop. */
+html[data-k75] body button:is(
+  [data-testid="chat-input-send"],[data-testid="code-prompt-send"],[data-resident-home],
+  [data-cds="CommentComposer"] [data-cds-part="send"],[data-k75-action="send"]
+) {--k75-button-shape:0px}
+html[data-k75] body button:is(
+  [data-testid="chat-input-stop"],[data-testid^="code-prompt-stop"],[data-k75-action="round"],
+  [aria-keyshortcuts~="Shift+F10" i],[data-k75-mic-state],[data-comment-dictate],
+  [aria-label="Dictate" i],[aria-label="语音输入"],[aria-label="听写"]
+) {--k75-button-shape:50%}
+html[data-k75] body button:is(
+  [data-testid="chat-input-send"],[data-testid="code-prompt-send"],[data-resident-home],
+  [data-cds="CommentComposer"] [data-cds-part="send"],[data-testid="chat-input-stop"],[data-testid^="code-prompt-stop"],
+  [aria-keyshortcuts~="Shift+F10" i],[data-k75-mic-state],[data-comment-dictate],
+  [aria-label="Dictate" i],[aria-label="语音输入"],[aria-label="听写"],[data-k75-action]
+):not([data-k75-shape="probe"]) {
+  &, &::before, &::after, & :is(.cds-btn-back,.cds-btn-paint,[data-cds-part="paint"]),
+  & :is(.cds-btn-back,.cds-btn-paint,[data-cds-part="paint"])::after {
+    border-radius:var(--k75-button-shape)!important;
+    border-start-start-radius:var(--k75-button-shape)!important;border-start-end-radius:var(--k75-button-shape)!important;
+    border-end-start-radius:var(--k75-button-shape)!important;border-end-end-radius:var(--k75-button-shape)!important
+  }
+}
+/* Same 20-unit shape and 16px painted view as the desktop Codex sender.
+   Keep the live Claude button, labels, keyboard actions and busy glyph. */
+html[data-k75] [data-k75-arrow-anchor] {position:relative!important}
+html[data-k75] body button:is([data-testid="code-prompt-send"],[data-testid="chat-input-send"],
+  [data-k75-action="send"],[data-resident-home],[data-cds="CommentComposer"] [data-cds-part="send"]):not(
+  [aria-busy="true"],[data-cds-pending],[data-k75-action="round"],[data-k75-mic-state],[data-comment-dictate]
+):has(span[data-cds="Icon"]):not(:has([role="progressbar"])) {
+  --k75-arrow-ink:#161616;
+  &:not(:disabled,[aria-disabled="true"],[data-disabled]) {
+    --cds-fill-brand-icon-only:#c6613f!important;
+    background-color:#c6613f!important;color:#161616!important;
+    & :is(.cds-btn-back,.cds-btn-paint,[data-cds-part="paint"]){background:transparent!important}
+    &:hover{background-color:color-mix(in srgb,#c6613f 89%,white)!important}
+  }
+  &:is(:disabled,[aria-disabled="true"],[data-disabled]){--k75-arrow-ink:#a6a6a6}
+  & span[data-cds="Icon"] {
+    position:relative!important;visibility:hidden!important;overflow:visible!important;
+    &::before{
+      content:""!important;display:block!important;position:absolute!important;
+      visibility:visible!important;pointer-events:none!important;inset:50% auto auto 50%!important;
+      margin:-10px 0 0 -10px!important;width:20px!important;height:20px!important;
+      background-color:var(--k75-arrow-ink)!important;clip-path:var(--k75-send-path)!important;scale:.8!important
+    }
+  }
+}
+html[data-k75] [data-k75-idle-send]::before {
+  content:""!important;display:block!important;pointer-events:none!important;
+  position:absolute!important;z-index:1;top:calc(50% - 10px)!important;
+  inset-inline-end:calc((var(--cds-h-control,28px) - 20px) / 2)!important;
+  width:20px!important;height:20px!important;scale:.8!important;
+  background-color:#a6a6a6!important;clip-path:var(--k75-send-path)!important
+}
+/* Match the Codex gap by shifting the whole button (including its hit box),
+   not just the microphone glyph. Native layout and send position stay fixed. */
+html[data-k75] button[data-k75-mic-align] {translate:var(--k75-mic-offset) 0!important}
+
+/* A window blur is not a request to make the title less readable. Keep the
+   real focus flags, keyboard handling, control states and page colors intact. */
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference) {
+  html[data-k75]:not([data-cds-contrast="more"]) :is(
+    .df-top-row,.df-titlebar,.df-collapsed-chrome,.dframe-chrome-bar,.dframe-header,
+    .epitaxy-titlebar,.code-window-controls,.code-window-caption-button,.code-window-title-bar,
+    [data-lights-row],[data-pane-corner-row],[data-dims-with-title]
+  ) {
+    &, & .cds-root {
+      --df-inactive-ink:initial!important;--df-inactive-title-ink:initial!important;
+      --cds-text-primary:#e1e1e1!important;--cds-text-secondary:#c9c9c9!important;
+      --cds-text-placeholder:#999!important;--button-text:var(--cds-text-secondary)!important;
+      --button-hover-text:var(--cds-text-primary)!important;
+      --cds-text-button-disabled:inherit!important;--cds-text-button-icon-disabled:inherit!important;
+      color:var(--cds-text-primary)!important
+    }
+  }
+}
+
+/* During a mouse hold Claude briefly marks its live mic pressed instead of
+   rendering StopFilled. Use the same ink and glyph; leave connection, error,
+   upload and progress indications, shortcuts and the real mic button alone. */
+html[data-k75] .epitaxy-prompt [data-testid="code-prompt-trailing-controls"]:has(
+  button[aria-keyshortcuts~="Shift+F10" i][aria-pressed="true"]
+) > [data-testid="code-prompt-send-cell"]:not(:has(> :not([inert]) button:enabled)) {
+  display:grid!important
+}
+html[data-k75] .epitaxy-prompt button[aria-keyshortcuts~="Shift+F10" i][aria-pressed="true"]:not(
+  [aria-busy="true"],[aria-describedby],[data-k75-mic-state],:disabled
+):has([data-cds="Icon"]):not(:has(.text-danger,[role="progressbar"])) {
+  background:#474747!important;color:#e1e1e1!important;transition:none!important;
+  & :is(.cds-btn-back,.cds-btn-paint,[data-cds-part="paint"]){background:transparent!important;box-shadow:none!important}
+  & span[data-cds="Icon"] {
+    position:relative!important;visibility:hidden!important;
+    &::before {
+      content:"\e0ec" / "";position:absolute;inset:0;display:grid;place-items:center;
+      visibility:visible;color:#e1e1e1!important;font:inherit!important;pointer-events:none
+    }
+  }
+}
+/* Hide the voice call button (与 Claude 语音对话 / Talk to Claude). Dictation (语音输入) stays. */
+html[data-k75] :is(button,[role=button]):is([aria-label="与 Claude 语音对话"],[aria-label="Talk to Claude"],[data-k75-hide]){display:none!important}
+/* Code's message box, laid out and sized like Codex's: the words on top, every control in one row at the foot of the box, nothing under it.
+   Only where a conversation is open; the page for a new one keeps its folder and place pickers, and a box folded into a strip or giving way to a question stays as Claude draws it. */
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposer"]:has([data-cds="ChatComposerChin"]):not([data-box-idle] *,[data-gives-place] *) {
+  position:relative!important;anchor-scope:--k75-box-end;
+  & [data-cds-part="composer-card"] > div:has(> [data-cds="ChatComposerActions"]) {
+    --cmp-lead-w:0px!important;
+    & > :first-child {
+      --cmp-trail-w:0px!important;
+      box-sizing:border-box!important;min-height:82.3px!important;padding-bottom:calc(var(--cds-h-control,28px) + 8px)!important
+    }
+  }
+  &:not([data-multiline]) [data-cds-part="composer-card"] > div:has(> [data-cds="ChatComposerActions"]) > :first-child {padding-inline:8px!important}
+  & [data-testid="code-prompt-trailing-controls"] {anchor-name:--k75-box-end}
+  & [data-cds="ChatComposerChin"] {
+    position:absolute!important;z-index:2!important;top:auto!important;bottom:8px!important;
+    left:calc(var(--cds-h-control,28px) + 12px)!important;right:calc(anchor(--k75-box-end left,80px) - 7px)!important;
+    width:auto!important;height:var(--cds-h-control,28px)!important;margin:0!important;padding:0!important;
+    overflow:visible!important;clip-path:none!important;container-type:normal!important;
+    background:none!important;box-shadow:none!important;pointer-events:none!important;
+    & > div,& > div > div {overflow:visible!important}
+    & [data-touch-size] {margin:0!important;padding:0!important;min-height:0!important;height:var(--cds-h-control,28px)!important}
+    & :is(button,a,[role="button"]) {pointer-events:auto!important}
+    /* The usage ring stands before the model's name, as in Codex. */
+    & button:has([data-testid="composer-context-meter"]) {order:-1;margin-inline-end:-7px!important}
+  }
+  /* The recording row takes that place while it is shown, whoever records. */
+  &:has([data-k75-voice-live],[data-mic-is-stop]) [data-cds="ChatComposerChin"] {visibility:hidden!important}
+}
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposerChin"] button:is([data-testid="environment-bar-folder"],[data-testid="environment-bar-trigger"],[data-k75-place]) {display:none!important}
+/* The same label since Claude names it after the saved environment ("F:"): told by Claude's own marks, not by its icon. A repository, a branch and a
+   conversation that runs elsewhere keep theirs. A name that ends in a colon is a whole drive, whatever its letter (2026-12-30). */
+html[data-k75] .epitaxy-prompt [data-testid="composer-row-facts"] button:is([data-testid="composer-row-folder"]:is([aria-label^="环境"],[aria-label^="文件夹"],[aria-label^="Environment"],[aria-label^="Folder"]),[data-testid="composer-row-environment"]:is([aria-label$=":"],[aria-label$="本地"],[aria-label$="Local"])),
+html[data-k75] .epitaxy-prompt [data-testid="composer-row-facts"] > span:is([title$=":"],[title$=":\\"],[title="本地"],[title="Local"],[data-k75-place]) {display:none!important}
+/* The same drive as a heading in the list of conversations (Claude's key for it is the path without its last stroke, "project-F:"). Folded together it
+   stays, or its conversations could not be reached. Its upper margin stays as well: it separates the conversations from the rows above. */
+html[data-k75] [data-row-key^="label:project-"][data-row-key$=":"]:has(button[data-group-toggle][aria-expanded="true"]) [data-sidebar-group-label] {
+  min-height:0!important;height:auto!important;padding-bottom:0!important;pointer-events:none!important;
+  & > * {display:none!important}
+}
+/* Every stop button gets the grey disc Codex draws behind it, so it does not melt into the box. */
+html[data-k75] body button:is([data-testid="chat-input-stop"],[data-testid^="code-prompt-stop"],[data-k75-stop]):not(:disabled) {
+  background:#474747!important;color:var(--k-ink)!important;
+  &:hover {background:#555!important}
+  & :is(.cds-btn-back,.cds-btn-paint,[data-cds-part="paint"]) {background:transparent!important;box-shadow:none!important}
+}
+/* The controls in a message box as Codex draws them: its own plus, microphone and stop (the arrow above already is Codex's), its thin grey ring, one size and one ink for the model and its level. */
+html[data-k75] {
+  --k-sign-plus:path("M8 1.9125c0.4125 0 0.75 0.3375 0.75 0.75v4.5875h4.5875c0.4125 0 0.75 0.3375 0.75 0.75 0 0.4125-0.3375 0.75-0.75 0.75h-4.5875v4.5875c0 0.4125-0.3375 0.75-0.75 0.75-0.4125 0-0.75-0.3375-0.75-0.75v-4.5875h-4.5875c-0.4125 0-0.75-0.3375-0.75-0.75 0-0.4125 0.3375-0.75 0.75-0.75h4.5875v-4.5875c0-0.4125 0.3375-0.75 0.75-0.75z");
+  --k-sign-mic:path(evenodd,"M 12.39 8.941C 12.514 8.634 12.864 8.486 13.171 8.611C 13.478 8.735 13.626 9.085 13.502 9.392C 12.694 11.388 10.829 12.845 8.6 13.069V 14.667C 8.6 14.998 8.331 15.267 8 15.267C 7.669 15.267 7.4 14.998 7.4 14.667V 13.069C 5.171 12.845 3.307 11.388 2.499 9.392C 2.374 9.085 2.522 8.735 2.829 8.611C 3.136 8.487 3.486 8.634 3.611 8.941C 4.313 10.677 6.015 11.9 8.001 11.9C 9.986 11.9 11.687 10.677 12.39 8.941Z M 8 0.9C 9.804 0.9 11.267 2.363 11.267 4.167V 7.156C 11.267 8.96 9.804 10.423 8 10.423C 6.196 10.422 4.733 8.96 4.733 7.156V 4.167C 4.733 2.363 6.196 0.9 8 0.9ZM 8 2.1C 6.859 2.1 5.933 3.025 5.933 4.167V 7.156C 5.933 8.297 6.859 9.223 8 9.223C 9.141 9.223 10.066 8.297 10.066 7.156V 4.167C 10.066 3.025 9.141 2.1 8 2.1Z");
+  --k-sign-stop:path("M 4.6 3.6H 11.4C 11.952 3.6 12.4 4.048 12.4 4.6V 11.4C 12.4 11.952 11.952 12.4 11.4 12.4H 4.6C 4.048 12.4 3.6 11.952 3.6 11.4V 4.6C 3.6 4.048 4.048 3.6 4.6 3.6Z");
+}
+html:root[data-k75] body :is([data-k75-sign="plus"],[data-k75-sign="mic"],[data-k75-sign="stop"]) {
+  box-sizing:border-box!important;width:16px!important;min-width:16px!important;height:16px!important;flex:none!important;margin:0!important;padding:0!important;
+  font-size:0!important;line-height:0!important;overflow:hidden!important;background:currentColor!important;
+}
+html:root[data-k75] body :is([data-k75-sign="plus"]) {clip-path:var(--k-sign-plus)!important;color:var(--k-ink)!important}
+html:root[data-k75] body :is([data-k75-sign="mic"]) {clip-path:var(--k-sign-mic)!important;color:var(--k-ink)!important}
+html:root[data-k75] body :is([data-k75-sign="stop"]) {clip-path:var(--k-sign-stop)!important;color:var(--k-ink)!important}
+/* The ring: twelve pixels across, two thick, half-strength white over a faint track, whatever the level. */
+html[data-k75] [data-testid="composer-context-meter"][data-k75-meter] {
+  width:12px!important;height:12px!important;color:rgb(255 255 255 / 50%)!important;translate:0 .75px;
+  & > svg {width:11.6667px!important;height:11.6667px!important;overflow:visible!important;flex:none!important}
+  & > svg > circle {stroke-width:2.4px!important}
+  & > svg > circle:first-child {stroke:currentColor!important;opacity:.16!important}
+  & > svg > circle:last-child:not([stroke="none"]) {stroke:currentColor!important}
+}
+/* No warning triangle behind the model. */
+html[data-k75] [data-cds="ModelSelector"] .text-fill-warning {display:none!important}
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposer"]:has([data-cds="ChatComposerChin"]):not([data-box-idle] *,[data-gives-place] *) [data-cds="ChatComposerChin"] {
+  & [data-touch-size] {height:28px!important;align-items:center!important}
+  & [data-cds="ModelSelector"] {
+    font-size:13px!important;color:var(--k-ink)!important;
+    & span:not([data-cds="Icon"],.whitespace-pre) {font-size:13px!important;line-height:18px!important;letter-spacing:normal!important}
+    & .text-secondary {color:var(--k-ink)!important}
+    & > .cds-btn-content {translate:0 .4px}
+  }
+  & button:has([data-testid="composer-context-meter"]) {margin-inline-end:-7.8px!important}
+}
+/* Equal margins: as far from the bottom edge as from the left one, 13.2 pixels. Codex's box is set to the same three margins, so both line up side by side. */
+html[data-k75] .epitaxy-prompt:has([data-cds="ChatComposerChin"]):not([data-box-idle],[data-gives-place]) {margin-bottom:4.4px!important}
+/* The words start where they do in Codex: twelve pixels in, a little lower. The box grows from the third line on, as there. */
+html:root[data-k75] body .epitaxy-prompt [data-cds="ChatComposer"]:has([data-cds="ChatComposerChin"]):not([data-box-idle] *,[data-gives-place] *) [data-cds-part="composer-card"] > div:has(> [data-cds="ChatComposerActions"]) > :first-child {
+  padding-inline:4px!important;padding-top:1.7px!important;padding-bottom:calc(var(--cds-h-control,28px) - .2px)!important;
+  /* Claude lets the text area reach eight pixels further out in one state and not in another; the words must not move with that. */
+  & [data-cds="ChatComposerEditor"] {margin-inline-start:-8px!important;padding-inline-start:8px!important}
+}
+html:root[data-k75] body .epitaxy-prompt [data-cds="ModelSelector"] span.whitespace-pre {margin-inline:0!important;font-size:13px!important;line-height:18px!important;letter-spacing:normal!important}
+/* The same words in the menu of the models. */
+html:root[data-k75] body :is([data-cds="ModelSelector"],[data-effort-id]) [data-k75-level-name] {
+  font-size:0!important;line-height:0!important;
+  &::after {content:attr(data-k75-level-name);line-height:var(--k75-level-line,1.4)!important;font-size:var(--k75-level-size,14px)!important}
+}
+/* The level in English, as Codex writes it. */
+html:root[data-k75] body .epitaxy-prompt [data-cds="ModelSelector"] span:is([data-k75-level]) {
+  display:inline-block!important;font-size:0!important;line-height:0!important;
+  &::after {content:attr(data-k75-level);display:inline-block;font-size:13px!important;line-height:18px!important}
+}
+/* The scrollbar of a Code conversation stays Claude's own: a thumb with a small triangle at either end. Claude lets the conversation run on behind the
+   message box, but the plate around the box hid the lower end of the bar, so the thumb slipped out of sight there and the lower triangle was never
+   seen. The plate leaves out the gap beside the box now; the lower triangle ends level with the box. The Codex window beside it has the same bar.
+   Do not restyle this bar with ::-webkit-scrollbar or scrollbar-color:auto: in the real window that brought up a white one (2026-12-22 and 23). */
+html[data-k75] [data-epitaxy-chat-column]:has(> [data-code-composer-column=""]) {clip-path:inset(-200vh 12px -40px -100vw)!important}
+/* The three window buttons. As soon as another window is in front, Claude paints them at 35 % of white instead of #c2c2c2.
+   They lie on a clear ground, so the page draws the same three signs beneath them: 0.35 * 255 + 0.65 * 161 = 194 = #c2, the strength they have in front. */
+html[data-k75] {--k75-buttons-at:env(titlebar-area-width,none)}
+@media screen and (forced-colors:none) {
+  html[data-k75][data-window-active="false"]::after {
+    content:"";position:fixed;z-index:2147483647;pointer-events:none;inset:0 0 auto 0;height:60px;
+    background:#a1a1a1;clip-path:var(--k75-window-signs,inset(100%))
+  }
+}
+/* The row of the page for a new conversation, taken into the box by seatBars(). */
+html[data-k75] [data-quiet-bar][data-k75-seat] {
+  position:relative!important;z-index:2!important;translate:0 var(--k75-seat-y,0px)!important;pointer-events:none!important;
+  & [data-testid="environment-bar-row"] {padding-left:var(--k75-seat-l,0px)!important;padding-right:var(--k75-seat-r,0px)!important}
+  & :is(button,a,[role="button"]) {pointer-events:auto!important}
+}
+html[data-k75] [data-quiet-bar][data-k75-seat="away"] {visibility:hidden!important}
+html:root[data-k75] body [data-quiet-bar] :is(button,button span:not([data-cds="Icon"],[data-k75-level])) {font-size:13px!important;line-height:18px!important;letter-spacing:normal!important}
+html[data-k75] [data-quiet-bar] [data-cds="ModelSelector"] {
+  color:var(--k-ink)!important;
+  & .text-secondary {color:var(--k-ink)!important}
+}
+html:root[data-k75] body [data-quiet-bar] [data-cds="ModelSelector"] span[data-k75-level] {
+  display:inline-block!important;font-size:0!important;line-height:0!important;margin-inline:0!important;
+  &::after {content:attr(data-k75-level);display:inline-block;font-size:13px!important;line-height:18px!important}
+}
+/* "Worked for ..." starts where the words of the answer start; Claude sets it eight pixels in. */
+html[data-k75] [data-cds="TurnStatus"]:not([data-cds="TurnStatus"] *) {margin-inline-start:-8px!important}
+/* One rhythm for the row in the box, and no background running into the next one. Every hover background reaches six pixels past its content and two
+   pixels stay free between two of them: ring, model and microphone stand 20 pixels apart (middle of the ring to the words, words to the middle of
+   the microphone) in every state. The model used to be placed by the group behind it, whose edge moves by six pixels between send and stop; it is
+   placed by the microphone now. The buttons themselves keep their size to click on, only the painted part is smaller. */
+html[data-k75] .epitaxy-prompt [data-testid="code-prompt-trailing-controls"] button:is([aria-label="语音输入"],[aria-keyshortcuts~="Shift+F10" i]) {anchor-name:--k75-mic}
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposer"]:has([data-cds="ChatComposerChin"]):not([data-box-idle] *,[data-gives-place] *) {
+  anchor-scope:--k75-box-end,--k75-mic;
+  & [data-cds="ChatComposerChin"] {
+    right:anchor(--k75-mic left,calc(anchor(--k75-box-end left,80px) - 7px))!important;
+    & button[data-cds="ModelSelector"] {padding-inline:6px!important}
+    & button:has([data-testid="composer-context-meter"]) {
+      width:24px!important;min-width:0!important;padding:0!important;justify-content:center!important;margin-inline:0 -1.6px!important;
+    }
+  }
+}
+html[data-k75] [data-quiet-bar] button[data-cds="ModelSelector"] {padding-inline:6px!important;& > .cds-btn-content {translate:0 -.2px!important}}
+html[data-k75] .epitaxy-prompt button:is(:has([data-k75-sign="plus"]),:has([data-k75-sign="mic"])) .cds-btn-paint {inset:2px!important}
+/* The title of the conversation and the three dots behind it. */
+/* Marked by the script. Never look for it with :has(~ ...): that made every new row of a conversation cost 39 ms instead of 2 (2026-12-25). */
+html[data-k75] button[data-k75-title] .cds-btn-paint {inset:0 6px!important}
+html[data-k75] [data-testid="session-title-menu"] .cds-btn-paint {inset:2px!important}
+/* The ring's background is round like the ring and has the same middle. Ring, capitals and microphone stand on one line; the quarter of a pixel makes
+   up for where the ring lands without it (measured in the user's pictures of 2026-12-25). */
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposerChin"] button:has([data-testid="composer-context-meter"]) {
+  border-radius:50%!important;
+  & :is(.cds-btn-back,.cds-btn-paint) {border-radius:50%!important}
+}
+html[data-k75] .epitaxy-prompt [data-testid="composer-context-meter"][data-k75-meter] {translate:0 .25px!important}
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposer"]:has([data-cds="ChatComposerChin"]):not([data-box-idle] *,[data-gives-place] *) [data-cds="ChatComposerChin"] [data-cds="ModelSelector"] > .cds-btn-content {translate:0 -.2px!important}
+/* The usage ring at the foot of the sidebar stands on a round background too. */
+html[data-k75] body button.cds-btn:is([data-testid*="usage-ring"],:has([data-testid="usage-ring-motion"]),:has(svg > circle[stroke-dasharray])):not(:has([data-testid="composer-context-meter"])) {
+  border-radius:50%!important;
+  & :is(.cds-btn-back,.cds-btn-paint,.cds-btn-paint::after) {border-radius:50%!important}
+}
+/* While you type, the box keeps the same four-coloured edge as Codex's. Claude's half-clear orange line around it lay on top and turned the blue part purple. */
+html[data-k75] body [data-k75-card]:focus-within {box-shadow:0 3px 12px #0002!important}
+/* Fast mode beside the model: the word in English. With a level it stands behind it, as "Max: Fast", and whatever follows the level stays last.
+   Fast is always the first grey word behind the name; the button's own description tells whether a level follows it. */
+html:root[data-k75] body :is(.epitaxy-prompt,[data-quiet-bar]) button[data-cds="ModelSelector"][aria-label*=" 快速"] span.truncate + span.whitespace-pre.text-secondary {
+  display:inline-block!important;font-size:0!important;line-height:0!important;
+  &::after {content:" Fast";display:inline-block;font-size:13px!important;line-height:18px!important}
+}
+html:root[data-k75] body :is(.epitaxy-prompt,[data-quiet-bar]) button[data-cds="ModelSelector"]:is([aria-label*=" 快速 最高"],[aria-label*=" 快速 · 最高"],[aria-label*=" 快速 超高"],[aria-label*=" 快速 · 超高"],[aria-label*=" 快速 高"],[aria-label*=" 快速 · 高"],[aria-label*=" 快速 中"],[aria-label*=" 快速 · 中"],[aria-label*=" 快速 中等"],[aria-label*=" 快速 · 中等"],[aria-label*=" 快速 低"],[aria-label*=" 快速 · 低"],[aria-label*=" 快速 自动"],[aria-label*=" 快速 · 自动"],[aria-label*=" 快速 扩展"],[aria-label*=" 快速 · 扩展"],[aria-label*=" 快速 思考"],[aria-label*=" 快速 · 思考"]) span.truncate + span.whitespace-pre.text-secondary {
+  order:1!important;margin-inline-start:0!important;
+  &::after {content:": Fast"}
+  & ~ span.whitespace-pre ~ span.whitespace-pre {order:2!important}
+}
+html:root[data-k75] body .epitaxy-prompt [data-cds="ModelSelector"]:is([aria-label$=" 中等"],[aria-label*=" 中等 "]) span:is(.whitespace-pre.text-secondary:nth-last-child(1 of .text-secondary)) {
+  display:inline-block!important;font-size:0!important;line-height:0!important;
+  &::after {content:" Medium";display:inline-block;font-size:13px!important;line-height:18px!important}
+}
+
+/* "Worked for ..." starts where the words of the answer start; Claude sets it eight pixels in. */
+html[data-k75] [data-cds="TurnStatus"]:not([data-cds="TurnStatus"] *) {margin-inline-start:-8px!important}
+/* One rhythm for the row in the box, and no background running into the next one. Every hover background reaches six pixels past its content and two
+   pixels stay free between two of them: ring, model and microphone stand 20 pixels apart (middle of the ring to the words, words to the middle of
+   the microphone) in every state. The model used to be placed by the group behind it, whose edge moves by six pixels between send and stop; it is
+   placed by the microphone now. The buttons themselves keep their size to click on, only the painted part is smaller. */
+html[data-k75] .epitaxy-prompt [data-testid="code-prompt-trailing-controls"] button:is([aria-label="语音输入"],[aria-keyshortcuts~="Shift+F10" i]) {anchor-name:--k75-mic}
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposer"]:has([data-cds="ChatComposerChin"]):not([data-box-idle] *,[data-gives-place] *) {
+  anchor-scope:--k75-box-end,--k75-mic;
+  & [data-cds="ChatComposerChin"] {
+    right:anchor(--k75-mic left,calc(anchor(--k75-box-end left,80px) - 7px))!important;
+    & button[data-cds="ModelSelector"] {padding-inline:6px!important}
+    & button:has([data-testid="composer-context-meter"]) {
+      width:24px!important;min-width:0!important;padding:0!important;justify-content:center!important;margin-inline:0 -1.6px!important;
+    }
+  }
+}
+html[data-k75] [data-quiet-bar] button[data-cds="ModelSelector"] {padding-inline:6px!important;& > .cds-btn-content {translate:0 -.2px!important}}
+html[data-k75] .epitaxy-prompt button:is(:has([data-k75-sign="plus"]),:has([data-k75-sign="mic"])) .cds-btn-paint {inset:2px!important}
+/* The title of the conversation and the three dots behind it. */
+/* Marked by the script. Never look for it with :has(~ ...): that made every new row of a conversation cost 39 ms instead of 2 (2026-12-25). */
+html[data-k75] button[data-k75-title] .cds-btn-paint {inset:0 6px!important}
+html[data-k75] [data-testid="session-title-menu"] .cds-btn-paint {inset:2px!important}
+/* The ring's background is round like the ring and has the same middle. Ring, capitals and microphone stand on one line; the quarter of a pixel makes
+   up for where the ring lands without it (measured in the user's pictures of 2026-12-25). */
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposerChin"] button:has([data-testid="composer-context-meter"]) {
+  border-radius:50%!important;
+  & :is(.cds-btn-back,.cds-btn-paint) {border-radius:50%!important}
+}
+html[data-k75] .epitaxy-prompt [data-testid="composer-context-meter"][data-k75-meter] {translate:0 .25px!important}
+html[data-k75] .epitaxy-prompt [data-cds="ChatComposer"]:has([data-cds="ChatComposerChin"]):not([data-box-idle] *,[data-gives-place] *) [data-cds="ChatComposerChin"] [data-cds="ModelSelector"] > .cds-btn-content {translate:0 -.2px!important}
+/* The usage ring at the foot of the sidebar stands on a round background too. */
+html[data-k75] body button.cds-btn:is([data-testid*="usage-ring"],:has([data-testid="usage-ring-motion"]),:has(svg > circle[stroke-dasharray])):not(:has([data-testid="composer-context-meter"])) {
+  border-radius:50%!important;
+  & :is(.cds-btn-back,.cds-btn-paint,.cds-btn-paint::after) {border-radius:50%!important}
+}
+/* While you type, the box keeps the same four-coloured edge as Codex's. Claude's half-clear orange line around it lay on top and turned the blue part purple. */
+html[data-k75] body [data-k75-card]:focus-within {box-shadow:0 3px 12px #0002!important}
+/* Fast mode beside the model: the word in English. With a level it stands behind it, as "Max: Fast", and whatever follows the level stays last.
+   Fast is always the first grey word behind the name; the button's own description tells whether a level follows it. */
+html:root[data-k75] body :is(.epitaxy-prompt,[data-quiet-bar]) button[data-cds="ModelSelector"][aria-label*=" 快速"] span.truncate + span.whitespace-pre.text-secondary {
+  display:inline-block!important;font-size:0!important;line-height:0!important;
+  &::after {content:" Fast";display:inline-block;font-size:13px!important;line-height:18px!important}
+}
+html:root[data-k75] body :is(.epitaxy-prompt,[data-quiet-bar]) button[data-cds="ModelSelector"]:is([aria-label*=" 快速 最高"],[aria-label*=" 快速 · 最高"],[aria-label*=" 快速 超高"],[aria-label*=" 快速 · 超高"],[aria-label*=" 快速 高"],[aria-label*=" 快速 · 高"],[aria-label*=" 快速 中"],[aria-label*=" 快速 · 中"],[aria-label*=" 快速 中等"],[aria-label*=" 快速 · 中等"],[aria-label*=" 快速 低"],[aria-label*=" 快速 · 低"],[aria-label*=" 快速 自动"],[aria-label*=" 快速 · 自动"],[aria-label*=" 快速 扩展"],[aria-label*=" 快速 · 扩展"],[aria-label*=" 快速 思考"],[aria-label*=" 快速 · 思考"]) span.truncate + span.whitespace-pre.text-secondary {
+  order:1!important;margin-inline-start:0!important;
+  &::after {content:": Fast"}
+  & ~ span.whitespace-pre ~ span.whitespace-pre {order:2!important}
+}
+/* The page for a new conversation. Its chips carry the page's own colour as a background, made for standing under the box; inside the box
+   that is a dark patch, so it goes. And its model control is built differently from the one in a conversation: name and grey words lie in
+   one row four pixels apart, fast mode first. The same "Medium: Fast" here. */
+html[data-k75] [data-quiet-bar][data-k75-seat]:not([data-k75-seat="away"]) :is([class*="epitaxy-transcript-surface"],[data-testid^="environment-bar-"]) {background-color:transparent!important}
+html:root[data-k75] body [data-quiet-bar] [data-testid="environment-row-model"][aria-label*=" 快速"] span.whitespace-pre:nth-child(1 of .whitespace-pre) {
+  display:inline-block!important;font-size:0!important;line-height:0!important;
+  &::after {content:" Fast";display:inline-block;font-size:13px!important;line-height:18px!important}
+}
+html:root[data-k75] body [data-quiet-bar] [data-testid="environment-row-model"]:is([aria-label*=" 快速 最高"],[aria-label*=" 快速 超高"],[aria-label*=" 快速 高"],[aria-label*=" 快速 中"],[aria-label*=" 快速 低"],[aria-label*=" 快速 自动"],[aria-label*=" 快速 扩展"],[aria-label*=" 快速 思考"]) span.whitespace-pre:nth-child(1 of .whitespace-pre) {
+  order:1!important;margin-inline-start:-4px!important;
+  &::after {content:": Fast"}
+  /* never "~ *": with no name behind it every new row of a conversation cost 40 ms instead of 2 (from 2026-12-26 to 2026-12-28) */
+  & ~ span ~ span {order:2!important}
+}
+/* The words behind the model name bring their own space, and this row puts four pixels more between them. One space is enough, as in a
+   conversation and in Codex (2026-12-28). A named mode has no space of its own and keeps the four pixels. */
+html:root[data-k75] body [data-quiet-bar] [data-testid="environment-row-model"] span.whitespace-pre:not([data-testid]) {margin-inline-start:-4px!important}
+/* "Ultracode" is a plain word like the ones beside it: in the model button, on the page for a new conversation and in the list of levels.
+   The theme had it in the orange of the links (2026-12-26). */
+html:root[data-k75] body :is([data-cds^="ModelSelector"],[data-testid="environment-row-model"]) .text-pro {color:var(--k-ink)!important}
+/* In the message box "Ultracode" follows the level after a space, without the dot Claude puts between them (2026-12-26; the user wants this in the
+   box only). Dot and word are one piece of text, so both are put away and the word is written again, in the size of the words beside it. */
+html:root[data-k75] body .epitaxy-prompt button[data-cds="ModelSelector"] span.whitespace-pre.text-pro {
+  font-size:0!important;line-height:0!important;
+  &::after {content:" Ultracode";display:inline-block;font-size:13px!important;line-height:18px!important}
+}
+
+html:root[data-k75] body [data-cds="ModelSelector"] [data-k75-level-name] {line-height:0!important;&::after {line-height:20px!important}}
+
+/* Start page: the folder and the place leave the box while they are the usual ones (a whole drive, this computer), as in an open conversation; any other folder or
+   place keeps its name there. The pointer on the plus, or the Tab key among the buttons, brings the two back beside it, and they stay while in use. */
+html[data-k75] [data-quiet-bar] [data-bar-chips]:not(:hover,:focus-within) button:is([data-testid="environment-bar-folder"]:is([title$=":\\"],[title$=":"],[aria-label$=":\\"],[aria-label$=":"],[aria-label$=":\\\2069 "],[aria-label$=":\2069 "]),[data-testid="environment-bar-trigger"]:is([aria-label$=":"],[aria-label$=":\2069 "],[aria-label*="本地"],[aria-label$="Local"],[aria-label$="Local\2069 "])):not([aria-expanded="true"]) {visibility:hidden!important;opacity:0!important}
+html[data-k75] [data-quiet-bar] [data-bar-chips] button {transition:opacity 0s .1s,visibility 0s .1s!important}
+html[data-k75] [data-code-composer-column="landing"]:hover [data-quiet-bar] [data-bar-chips] button {transition:opacity .12s .4s,visibility 0s .52s!important}
+html[data-k75] [data-code-composer-column="landing"]:has(.epitaxy-prompt button:focus-visible,.epitaxy-prompt button:is(:hover,[aria-expanded="true"]) [data-k75-sign="plus"]) [data-quiet-bar] [data-bar-chips] button[data-testid] {visibility:visible!important;opacity:1!important;transition:opacity .12s .2s,visibility 0s .2s!important}
+/* k75 bar on selected text: "Quote" first, "Ask in side chat" second (2026-12-30). Only drawn in another order: the nodes stay where Claude put them, because a
+   recording opens the reply box through the button before the microphone. It takes two buttons with words; "Quote" alone stays in front of the microphone. */
+html[data-k75] [data-selection-bar-escape] > .contents > [data-cds="EditorToolbar"] {
+  reading-flow:flex-visual;
+  & > button:not([aria-label]) ~ button:not([aria-label]) {order:-2}
+  & > button:not([aria-label]) ~ [role="separator"]:has(+ button:not([aria-label])) {order:-1}
+}
+/* k75 bar on selected text end */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-k75] [data-k75-meter] circle {transition:none!important}
+}

@@ -1,0 +1,113 @@
+{
+  "name": "RGBY-x",
+  "version": "1.4.1",
+  "variants": [
+    {
+      "id": "RGBY-Codex",
+      "client": "Codex",
+      "accent": "#74AA9C",
+      "palette": "Mint",
+      "preset": "mint.txt",
+      "style": "theme.css",
+      "compactStyle": "compact.css",
+      "snippet": "RGBY-Codex.js",
+      "components": [
+        "shared/fonts.js",
+        "shared/window-palette.js",
+        "codex/activity.js",
+        "codex/usage.js",
+        "codex/sidebar-guard.js",
+        "shared/permission-label.js",
+        "codex/reading.js"
+      ],
+      "personal": "RGBY-Codex-Personal.js",
+      "services": "RGBY-Codex-Services.js",
+      "serviceComponents": [
+        "services/dictation.js"
+      ],
+      "extras": [
+        "windows/desktop.mjs",
+        "windows/store-entry.ps1",
+        "windows/Check-Desktop.ps1",
+        "windows/SHORTCUTS.md",
+        "services/README.md",
+        "services/bridge.py",
+        "services/google_live.py",
+        "services/translation.py",
+        "services/requirements-voice.txt",
+        "windows/Open-Codex.ps1",
+        "codex/readback.py",
+        "codex/word_receipt.py",
+        "codex/READBACK.md"
+      ],
+      "currentStyle": "current.css",
+      "current": "RGBY-Codex-Current.js",
+      "currentComponents": [
+        "shared/fonts.js",
+        "shared/window-palette.js",
+        "codex/sidebar-guard.js",
+        "codex/labels.js",
+        "codex/badge-paths.js",
+        "codex/agent-dots.js",
+        "codex/context.js",
+        "codex/menu.js",
+        "codex/current.js"
+      ]
+    },
+    {
+      "id": "RGBY-Claude",
+      "client": "Claude",
+      "accent": "#D97757",
+      "palette": "Clay",
+      "preset": "rgby-claude.json",
+      "style": "theme.css",
+      "compactStyle": "compact.css",
+      "snippet": "RGBY-Claude.js",
+      "components": [
+        "shared/fonts.js",
+        "shared/window-palette.js",
+        "shared/permission-label.js",
+        "claude/circles.js",
+        "claude/context-ring.js"
+      ],
+      "personal": "RGBY-Claude-Personal.js",
+      "services": "RGBY-Claude-Services.js",
+      "serviceComponents": [
+        "services/dictation.js",
+        "services/translate.js"
+      ],
+      "extras": [
+        "windows/desktop.mjs",
+        "windows/store-entry.ps1",
+        "windows/Check-Desktop.ps1",
+        "windows/SHORTCUTS.md",
+        "services/README.md",
+        "services/bridge.py",
+        "services/google_live.py",
+        "services/translation.py",
+        "services/requirements-voice.txt",
+        "services/offline.py",
+        "services/requirements-offline.txt"
+      ],
+      "currentStyle": "current.css",
+      "current": "RGBY-Claude-Current.js",
+      "currentComponents": [
+        "shared/fonts.js",
+        "shared/window-palette.js",
+        "claude/rail.js",
+        "claude/more.js",
+        "claude/controls.js",
+        "claude/current.js"
+      ]
+    },
+    {
+      "id": "RGBY-DSH",
+      "client": "DSH",
+      "accent": "#4D6BFE",
+      "palette": "Blue",
+      "style": "theme.css",
+      "plugin": "index.mjs",
+      "installer": "install.py"
+    }
+  ]
+}

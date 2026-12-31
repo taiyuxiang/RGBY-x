@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1260" height="396" viewBox="0 0 1260 396" role="img" aria-labelledby="title desc">
+  <title id="title">RGBY-x · Three desktop themes</title>
+  <desc id="desc">Illustration of the four-color frame, straight corners, conversation highlights and three send buttons: mint, clay and blue.</desc>
+  <defs>
+    <linearGradient id="frame">
+      <stop stop-color="#FF4D3D"/><stop offset=".25" stop-color="#FF4D3D"/>
+      <stop offset=".25" stop-color="#2E8BFF"/><stop offset=".5" stop-color="#2E8BFF"/>
+      <stop offset=".5" stop-color="#FFD22E"/><stop offset=".75" stop-color="#FFD22E"/>
+      <stop offset=".75" stop-color="#22D37E"/><stop offset="1" stop-color="#22D37E"/>
+    </linearGradient>
+    <g id="shell">
+      <rect width="392" height="294" fill="#1a1a1a" stroke="#414141"/>
+      <path d="M0 50H392" stroke="#383838"/>
+      <rect x="16" y="176" width="360" height="102" fill="#363636" stroke="url(#frame)" stroke-width="2"/>
+      <path d="M32 252h16m-8-8v16" stroke="#e1e1e1" stroke-width="1.6"/>
+      <rect x="22" y="137" width="56" height="4" fill="#c9c9c9"/>
+      <rect x="85" y="137" width="92" height="4" fill="#777"/>
+      <rect x="184" y="137" width="36" height="4" fill="#777"/>
+    </g>
+  </defs>
+  <rect width="1260" height="396" fill="#101010"/>
+  <g font-family="Open Sans,sans-serif" fill="#e1e1e1" font-size="16">
+    <text x="24" y="48" font-size="30" font-weight="bold">RGBY-x</text>
+    <path fill="url(#frame)" d="M152 29h80v18h-80z"/>
+    <text x="1236" y="45" text-anchor="end" font-size="18" fill="#c9c9c9">One frame. Three accents.</text>
+    <g transform="translate(24,78)">
+      <use xlink:href="#shell"/>
+      <text x="20" y="32" font-size="21" font-weight="bold">Codex</text>
+      <rect x="227" y="20" width="11" height="11" fill="#74AA9C"/>
+      <text x="371" y="32" text-anchor="end" fill="#d0d0d0">Mint · #74AA9C</text>
+      <rect x="16" y="64" width="360" height="34" fill="#FF4D3D" opacity=".25"/>
+      <text x="24" y="87" fill="#f2f2f2">Quarterly report</text>
+      <text x="22" y="124">Compare both drafts</text>
+      <text x="30" y="206">Add a note to the first chart.</text>
+      <text x="310" y="257" text-anchor="end" font-size="15" fill="#d2d2d2">High</text>
+      <rect x="334" y="237" width="30" height="30" fill="#74AA9C"/>
+      <path d="M349 260v-16m-7 7 7-7 7 7" fill="none" stroke="#161616" stroke-width="2"/>
+      <circle cx="356" cy="81" r="8" fill="none" stroke="#666" stroke-width="3"/><path d="M356 73a8 8 0 1 1-8 8" fill="none" stroke="#74AA9C" stroke-width="3"/>
+    </g>
+    <g transform="translate(434,78)">
+      <use xlink:href="#shell"/>
+      <text x="20" y="32" font-size="21" font-weight="bold">Claude</text>
+      <rect x="227" y="20" width="11" height="11" fill="#D97757"/>
+      <text x="371" y="32" text-anchor="end" fill="#d0d0d0">Clay · #D97757</text>
+      <rect x="16" y="64" width="360" height="34" fill="#22D37E" opacity=".25"/>
+      <text x="24" y="87" fill="#f2f2f2">Project brief</text>
+      <text x="22" y="124">Review the layout</text>
+      <text x="30" y="206">Quote the selected passage.</text>
+      <text x="310" y="257" text-anchor="end" font-size="15" fill="#d2d2d2">Max</text>
+      <rect x="334" y="237" width="30" height="30" fill="#D97757"/>
+      <path d="M349 260v-16m-7 7 7-7 7 7" fill="none" stroke="#161616" stroke-width="2"/>
+      <circle cx="356" cy="81" r="4" fill="#f0f0f0"/>
+    </g>
+    <g transform="translate(844,78)">
+      <use xlink:href="#shell"/>
+      <text x="20" y="32" font-size="21" font-weight="bold">DSH</text>
+      <rect x="227" y="20" width="11" height="11" fill="#4D6BFE"/>
+      <text x="371" y="32" text-anchor="end" fill="#d0d0d0">Blue · #4D6BFE</text>
+      <rect x="16" y="64" width="360" height="34" fill="#2E8BFF" opacity=".25"/>
+      <text x="24" y="87" fill="#f2f2f2">Model settings</text>
+      <text x="22" y="124">Fine-tune the colors</text>
+      <text x="30" y="206">Keep the active switch blue.</text>
+      <text x="310" y="257" text-anchor="end" font-size="15" fill="#d2d2d2">DeepSeek</text>
+      <rect x="334" y="237" width="30" height="30" fill="#4D6BFE"/>
+      <path d="M349 260v-16m-7 7 7-7 7 7" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="332" y="72" width="32" height="18" fill="#4D6BFE"/><rect x="348" y="74" width="14" height="14" fill="white"/>
+    </g>
+  </g>
+</svg>

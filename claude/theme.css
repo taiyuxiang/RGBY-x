@@ -1,0 +1,204 @@
+/* RGBY-x / RGBY-Claude · Clay. */
+html:root {
+  --k-ui:"RGBY Dash","RGBY UI","Open Sans","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",serif;
+  --k-code:"RGBY Mono","JetBrains Mono","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",monospace;
+  --k-base:#1a1a1a; --k-card:#363636; --k-ink:#e1e1e1; --k-accent:#d97757;
+  --k-red:#ff4d3d; --k-blue:#2e8bff; --k-yellow:#ffd22e; --k-green:#22d37e;
+  --k-band:linear-gradient(90deg,var(--k-red) 0% 25%,var(--k-blue) 25% 50%,var(--k-yellow) 50% 75%,var(--k-green) 75% 100%);
+  --k-edge:1.6px;
+}
+@media (forced-colors:none) {
+  html:root,html:root :is(body,#root,.cds-root,[data-mode],[data-cds-ground],main,aside,[data-testid="sidebar"],[data-app-frame-sidebar],[role=dialog],[role=menu],.epitaxy-root,[data-chat-column]) {
+    color-scheme:dark!important;
+    --cds-gray-900:#1a1a1a!important; --cds-gray-850:#1a1a1a!important; --cds-gray-830:#242424!important;
+    --cds-surface-0:#1a1a1a!important; --cds-surface-1:#1a1a1a!important; --cds-surface-2:#242424!important;
+    --cds-surface-3:#303030!important; --cds-surface-popover:#262626!important; --cds-surface-panel:#1a1a1a!important;
+    --cds-page-bg:#1a1a1a!important; --cds-bg-ground:#1a1a1a!important;
+    --cds-text-primary:#e1e1e1!important; --cds-text-secondary:#c9c9c9!important; --cds-text-placeholder:#999!important;
+    --cds-text-muted:#999!important; --cds-border:#414141!important; --cds-bg-user-message:#242424!important;
+    --cds-text-accent:#ed9878!important; --cds-fill-accent:#d97757!important; --cds-fill-accent-hover:#ea8e70!important;
+    --cds-on-accent:#191919!important; --cds-fill-brand:#d97757!important; --cds-border-accent:#d97757!important;
+    --cds-text-git-added:#40c977!important; --cds-text-git-removed:#fa423e!important; --cds-text-pro:#ad7bf9!important;
+    --cds-text-link:#ed9878!important; --epitaxy-code-font-size:12px!important; --df-row-font:14px!important;
+    --cds-font-size-body:14px!important; --cds-font-size-prose:14px!important; --cds-font-size-code:12px!important;
+    --cds-font-sans:var(--k-ui)!important; --cds-font-sans-display:var(--k-ui)!important; --cds-font-voice:var(--k-ui)!important;
+    --cds-font-mono:var(--k-code)!important; --cds-font-mono-ui:var(--k-code)!important;
+    --font-ui:var(--k-ui)!important; --font-serif:var(--k-ui)!important; --font-claude-response:var(--k-ui)!important;
+    --font-ui-serif:var(--k-ui)!important; --font-sans-serif:var(--k-ui)!important;
+    --df-radius-card:0px!important; --cds-radius:0px!important;
+    --bg-000:0 0% 10%!important; --bg-100:0 0% 10%!important; --bg-200:0 0% 14%!important;
+    --text-000:0 0% 88%!important; --text-100:0 0% 88%!important;
+  }
+  html:root :is(body,main,aside,[data-testid=sidebar],[data-app-frame-sidebar],.epitaxy-chat-panel,[data-epitaxy-chat-column]){
+    background-color:var(--k-base)!important;color:var(--k-ink)!important
+  }
+  html:root :is([role=menu],[role=listbox],[role=dialog],[data-cds=Popup]){background-color:#262626!important;border-color:#414141!important;}
+  html:root :is(a[href], [role=link]):not(aside *,nav *,[data-nav-item],[data-row-key] *){color:#ed9878!important}
+  /* Keep reference links clickable and keyboard focus visible, without their underline. */
+  html:root :is([data-testid="assistant-message"],[data-transcript-row],.font-claude-response,.prose)
+    :is(a[href],[role="link"],[data-citation],[data-testid="citation"]):not(:where(aside *,nav *,[data-testid="sidebar"] *,:is([data-cds-part="composer-card"],[data-rgby-card]) *,[contenteditable="true"] *)),
+  html:root :is([data-testid="assistant-message"],[data-transcript-row],.font-claude-response,.prose)
+    :is(a[href],[role="link"],[data-citation],[data-testid="citation"]):not(:where(aside *,nav *,[data-testid="sidebar"] *,:is([data-cds-part="composer-card"],[data-rgby-card]) *,[contenteditable="true"] *)) :is(span,code,strong,em,u){
+    text-decoration:none!important;
+    text-decoration-line:none!important;
+    border-bottom-color:transparent!important;
+    border-block-end-color:transparent!important;
+    background-image:none!important;
+  }
+  /* Local file links in replies are buttons, not <a>: same colour as other links, no underline. */
+  html:root :is([data-testid="assistant-message"],[data-transcript-row],[data-transcript-tail],.font-claude-response,.prose)
+    :is(p,li,td,th,dd,dt,blockquote,h1,h2,h3,h4,h5,h6) :is(button,[role=button]):not(:where(aside *,nav *,:is([data-cds-part="composer-card"],[data-rgby-card]) *,[contenteditable="true"] *)),
+  html:root :is([data-testid="assistant-message"],[data-transcript-row],[data-transcript-tail],.font-claude-response,.prose)
+    :is(p,li,td,th,dd,dt,blockquote,h1,h2,h3,h4,h5,h6) :is(button,[role=button]):not(:where(aside *,nav *,:is([data-cds-part="composer-card"],[data-rgby-card]) *,[contenteditable="true"] *)) :is(span,code,strong,em,u){
+    color:#ed9878!important;
+    text-decoration:none!important;
+    text-decoration-line:none!important;
+    border-bottom-color:transparent!important;
+    border-block-end-color:transparent!important;
+    background-image:none!important;
+  }
+  html:root [data-testid="environment-row-model"] .text-pro {
+    color:var(--k-accent)!important
+  }
+  html:root ::selection{background:#8b4b36!important;color:white!important}
+  html:root :is([data-testid=chat-input-send],[data-testid=send-button]):not(:disabled){background-color:#d97757!important;color:#161616!important}
+  html:root :is([data-cds-part="composer-card"],[data-rgby-card]){
+    background:var(--k-card)!important; border-color:transparent!important;
+    box-shadow:0 3px 12px #0002!important;outline:none!important;isolation:isolate
+  }
+  html:root :is([data-cds-part="composer-card"],[data-rgby-card]) :is([data-cds=ChatComposerEditor],[data-cds=ChatComposerActions],[data-message-box],[contenteditable=true],textarea){background-color:transparent!important;color:var(--k-ink)!important}
+  html:root :is([data-cds-part="composer-card"],[data-rgby-card]):focus-within{box-shadow:0 0 0 1px #d9775780,0 3px 12px #0003!important}
+  html:root :is([data-cds-part="composer-card"],[data-rgby-relative]){position:relative!important}
+  html:root :is([data-cds-part="composer-card"],[data-rgby-card])::after{
+    content:""!important;display:block!important;position:absolute!important;inset:0!important;
+    pointer-events:none!important;z-index:25!important;opacity:1!important;transform:none!important;
+    border:0!important;box-shadow:none!important;mask:none!important;width:auto!important;height:auto!important;
+    background:var(--k-band) top/100% var(--k-edge) no-repeat,
+               var(--k-band) bottom/100% var(--k-edge) no-repeat,
+               linear-gradient(var(--k-red) 0 0) left/var(--k-edge) 100% no-repeat,
+               linear-gradient(var(--k-green) 0 0) right/var(--k-edge) 100% no-repeat!important
+  }
+  /* Plain CSS fallback for the desktop sidebar. */
+  html:root :is(aside,[data-testid=sidebar],[data-app-frame-sidebar]) [data-row-key]:not([data-rgby-tone],[data-row-nav],[data-group-toggle],[data-new-row],[data-nav-item]):nth-child(4n+1){--k-r:var(--k-red);--k-d:33%}
+  html:root :is(aside,[data-testid=sidebar],[data-app-frame-sidebar]) [data-row-key]:not([data-rgby-tone],[data-row-nav],[data-group-toggle],[data-new-row],[data-nav-item]):nth-child(4n+2){--k-r:var(--k-blue);--k-d:33%}
+  html:root :is(aside,[data-testid=sidebar],[data-app-frame-sidebar]) [data-row-key]:not([data-rgby-tone],[data-row-nav],[data-group-toggle],[data-new-row],[data-nav-item]):nth-child(4n+3){--k-r:var(--k-yellow);--k-d:25%}
+  html:root :is(aside,[data-testid=sidebar],[data-app-frame-sidebar]) [data-row-key]:not([data-rgby-tone],[data-row-nav],[data-group-toggle],[data-new-row],[data-nav-item]):nth-child(4n){--k-r:var(--k-green);--k-d:28%}
+  html:root [data-rgby-tone=red]{--k-r:var(--k-red);--k-d:33%}
+  html:root [data-rgby-tone=blue]{--k-r:var(--k-blue);--k-d:33%}
+  html:root [data-rgby-tone=yellow]{--k-r:var(--k-yellow);--k-d:25%}
+  html:root [data-rgby-tone=green]{--k-r:var(--k-green);--k-d:28%}
+  html:root :is([data-rgby-tone],:where(aside,[data-testid=sidebar],[data-app-frame-sidebar]) :is([data-row-key^="chat:"],[data-row-key^="code:"],[data-row-key^="cowork:"]):not([data-row-nav],[data-new-row],[data-group-toggle],[data-nav-item])){
+    --k-fill:color-mix(in srgb,var(--k-r) var(--k-d),#1a1a1a);
+    background:transparent!important;box-shadow:none!important;
+  }
+  html:root :is([data-rgby-tone],:where(aside,[data-testid=sidebar],[data-app-frame-sidebar]) :is([data-row-key^="chat:"],[data-row-key^="code:"],[data-row-key^="cowork:"]):not([data-row-nav],[data-new-row],[data-group-toggle],[data-nav-item])):is([data-rgby-peer],:hover,:focus-visible,[aria-current]:not([aria-current=false]),[aria-selected=true],[data-selected]:not([data-selected=false]),[data-state=active],[data-active=true],[data-current]:not([data-current=false]),:has(:is([aria-current=page],[aria-current=true],[aria-selected=true],[data-current=true],[data-selected=true]))) {
+    background:var(--k-fill)!important;
+    --cds-fill-ghost-hover:transparent!important;--cds-bg-neutral-hover:transparent!important;
+  }
+}
+html:root body,html:root body *:not(svg,svg *,math,math *,[class*="katex"],.katex *,[class*="codicon"],[class*="material-symbol"],[data-icon],.xterm *,[class*="monaco-"] *) {
+  font-family:var(--k-ui)!important
+}
+html:root :is(aside,nav,[data-testid=sidebar],[data-app-frame-sidebar],:is([data-cds-part="composer-card"],[data-rgby-card]),[role=menu],[role=listbox],[data-cds=ChatComposerChin],button,[role=button],[data-message-box],input,textarea,[data-composer-placeholder],.font-claude-response,.font-user-message,.prose,[data-transcript-row],[data-perf-row],.ProseMirror,[contenteditable=true]),
+html:root :is(aside,nav,[data-testid=sidebar],:is([data-cds-part="composer-card"],[data-rgby-card]),[role=menu],[role=listbox],button,[role=button],.font-claude-response,.prose,[data-transcript-row],[data-perf-row],.ProseMirror) :is(p,span,label,li,a,textarea,button,input,[contenteditable=true]):not(.katex *,svg *,[data-icon]){font-size:14px!important}
+html:root :is(p,li,[contenteditable=true],textarea):not(.katex *){line-height:1.6!important}
+html:root body :is(pre,code,kbd,samp,pre *,code *,.cm-content,.cm-content *,.monaco-editor .view-line span):not([data-icon]){
+  font-family:var(--k-code)!important;font-size:12px!important
+}
+html:root body :is([data-testid*=model-selector],[data-testid*=model-picker],[data-testid*=model-name]) span:first-child,html:root body [data-slot="code-model"]{font-size:12px!important}
+html:root :is(input,textarea)::placeholder,html:root [data-placeholder]::before,html:root [data-composer-placeholder]{
+  font-family:var(--k-ui)!important;font-size:14px!important;color:#999!important
+}
+/* Keep the original shape only when it really is a circle; a wide rounded-full control is still a rectangle. */
+html:root, html:root body,
+html:root body *:not(svg,svg *,math,math *,[data-rgby-shape="probe"],
+  :where(.cds-radio,.cds-radio-dot,.cds-switch-knob,.cds-dot,.dframe-dot,.status-dot,
+  img.rounded-full,input[type=radio],[data-cds=Avatar].rounded-full,.rounded-full.aspect-square)),
+html:root:where([data-rgby-circles=auto]) body :where(.cds-radio,.cds-radio-dot,.cds-switch-knob,.cds-dot,.dframe-dot,.status-dot,
+  img.rounded-full,input[type=radio],[data-cds=Avatar].rounded-full,.rounded-full.aspect-square):not([data-rgby-shape="probe"]),
+html:root body :not([data-rgby-shape="probe"])::before,
+html:root body :not([data-rgby-shape="probe"])::after {
+  border-radius:0!important;border-start-start-radius:0!important;border-start-end-radius:0!important;
+  border-end-start-radius:0!important;border-end-end-radius:0!important;
+}
+/* A layered !rounded-* utility otherwise beats even the unlayered theme reset. */
+@layer utilities {
+  html:root body [class*="!rounded-"]:not([data-rgby-shape="probe"],[data-rgby-shape~="disc"]) {
+    border-radius:0!important;
+  }
+}
+html:root[data-rgby-circles=auto] body [data-rgby-shape~="disc"],
+html:root body [data-rgby-shape~="before"]::before,
+html:root body [data-rgby-shape~="after"]::after,
+html:root body [data-rgby-shape~="disc"]:is(button,[role=button],.cds-btn)::before,
+html:root body [data-rgby-shape~="disc"]:is(button,[role=button],.cds-btn)::after,
+html:root body [data-rgby-shape~="disc"] > :is(.cds-btn-back,.cds-btn-paint,[data-cds-part="paint"]),
+html:root body [data-rgby-shape~="disc"] > * > :is(.cds-btn-paint,[data-cds-part="paint"]),
+html:root body [data-rgby-shape~="disc"] > * > .cds-btn-paint::after {
+  border-radius:50%!important;
+}
+
+/* Show a ring only while the native bar supplies an in-range percentage. */
+html:root [data-testid="composer-context-meter"][data-rgby-usage] {
+  height:14px!important; padding:0!important; align-items:center!important;
+  justify-content:center!important; background:transparent!important; overflow:visible!important;
+}
+html:root [data-testid="composer-context-meter"][data-rgby-usage] > span:only-of-type {display:none!important}
+@media (prefers-reduced-motion:no-preference) {
+  html:root [data-rgby-usage="ring"] circle:last-child {transition:stroke-dashoffset .3s}
+}
+
+@media (forced-colors:none) {
+  /* Explicit opt-in: collapse only the label, retaining the control and its focus/hover feedback. */
+  html:root :is([data-composer-navigation-target="permissions"],[data-testid="composer-mode-chip"]):not(:hover,:focus-within,[aria-expanded="true"]) [data-rgby-quiet-label] {
+    position:absolute!important;inline-size:1px!important;min-inline-size:0!important;block-size:1px!important;
+    padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;
+  }
+}
+
+/* Session state belongs to the row. Do not change alerts, waiting indicators or badge overlays. */
+@media (forced-colors:none) {
+  @supports (clip-path:path(evenodd,"M0 0H1V1Z")) {
+    html:root :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar])
+      :is(li.sb-row,[data-row],[data-row-decoration],.sb-row-mark,.df-tail-mark)
+      :is(.status-dot[data-kind="running"]:not(.absolute > .status-dot),.df-tab-dot-running) {
+      width:14px!important;height:14px!important;border:0!important;border-radius:0!important;
+      animation:none!important;opacity:1!important;
+      background:color-mix(in srgb,var(--cds-text-primary,var(--k-ink)) 70%,transparent)!important;
+      clip-path:path(evenodd,"M7 .5C3.35 .5 .4 3.1 .4 6.6C.4 8.1 .96 9.39 2.1 10.63L1.1 13.7L4.97 12.36C5.6 12.55 6.3 12.65 7 12.65C10.7 12.65 13.6 10 13.6 6.6C13.6 3.1 10.65 .5 7 .5ZM7 1.8C9.95 1.8 12.3 3.9 12.3 6.6C12.3 9.25 9.95 11.35 7 11.35C6.25 11.35 5.65 11.23 4.98 11L3.1 11.65L3.6 10.23C2.41 9.15 1.7 7.95 1.7 6.6C1.7 3.9 4.05 1.8 7 1.8ZM3.2 6.6a.85 .85 0 1 0 1.7 0a.85 .85 0 1 0 -1.7 0ZM6.15 6.6a.85 .85 0 1 0 1.7 0a.85 .85 0 1 0 -1.7 0ZM9.1 6.6a.85 .85 0 1 0 1.7 0a.85 .85 0 1 0 -1.7 0Z")!important;
+    }
+    html:root :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar])
+      :is(li.sb-row,[data-row]) > [data-row-controls] [aria-haspopup="menu"] [data-cds="Icon"] {
+      width:14px!important;height:14px!important;flex:none!important;font-size:0!important;
+      color:transparent!important;fill:transparent!important;
+      background:var(--cds-text-secondary,#aaa)!important;
+      clip-path:path("M2 5.1L3.1 4L7 7.9L10.9 4L12 5.1L7 10.1Z")!important;
+    }
+    html:root :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar])
+      :is(li.sb-row,[data-row]) > [data-row-controls] [aria-haspopup="menu"] [data-cds="Icon"] > * {
+      visibility:hidden!important;
+    }
+  }
+  html:root :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar])
+    :is(li.sb-row,[data-row],[data-row-decoration],.sb-row-mark,.df-tail-mark)
+    .status-dot[data-kind="ready"]:not(.absolute > .status-dot) {
+    width:8px!important;height:8px!important;border-radius:50%!important;
+    background:var(--cds-text-primary,var(--k-ink))!important;
+  }
+}
+
+/* Leave the original menu, focus order and hit area intact on touch, hover and keyboard focus. */
+@media (forced-colors:none) and (hover:hover) and (pointer:fine) {
+  html:root :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar])
+    [data-menu-at-rest]:is(li.sb-row,[data-row]):not(:hover,:has(:focus-visible),[data-menu-open],[data-action-at-rest],:has([data-row-controls] :is([aria-expanded="true"],[data-cds="Spinner"]))) {
+    --shown:0!important;
+  }
+  html:root :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar])
+    [data-menu-at-rest]:is(li.sb-row,[data-row]):not(:hover,:has(:focus-visible),[data-menu-open],[data-action-at-rest],:has([data-row-controls] :is([aria-expanded="true"],[data-cds="Spinner"]))) > [data-row-controls] {
+    opacity:0!important;pointer-events:none!important;
+  }
+  html:root :is(.dframe-sidebar,[data-testid="sidebar"],[data-app-frame-sidebar])
+    [data-menu-at-rest]:is(li.sb-row,[data-row]):not(:hover,:has(:focus-visible),[data-menu-open],[data-action-at-rest],:has([data-row-controls] :is([aria-expanded="true"],[data-cds="Spinner"]))) > [data-row-decoration] {
+    opacity:1!important;visibility:visible!important;
+  }
+}

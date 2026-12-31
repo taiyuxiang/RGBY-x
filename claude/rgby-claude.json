@@ -1,0 +1,28 @@
+{
+  "name": "RGBY-x · RGBY-Claude / Clay",
+  "base": "dark",
+  "overrides": {
+    "claude": "#d97757",
+    "text": "#e1e1e1",
+    "inverseText": "#1a1a1a",
+    "inactive": "#a7a7a7",
+    "subtle": "#707070",
+    "suggestion": "#ed9878",
+    "permission": "#ed9878",
+    "remember": "#ad7bf9",
+    "success": "#40c977",
+    "error": "#fa635f",
+    "warning": "#f6b55f",
+    "merged": "#ad7bf9",
+    "promptBorder": "#d97757",
+    "bashBorder": "#ef987a",
+    "planMode": "#ad7bf9",
+    "autoAccept": "#d97757",
+    "diffAdded": "#1f4730",
+    "diffRemoved": "#512a29",
+    "diffAddedDimmed": "#20342a",
+    "diffRemovedDimmed": "#352323",
+    "diffAddedWord": "#246240",
+    "diffRemovedWord": "#752e2d"
+  }
+}

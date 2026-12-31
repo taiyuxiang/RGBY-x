@@ -1,0 +1,7 @@
+/* RGBY-x · Optional Claude call shortcut cleanup. Not the dictation button. */
+@media (forced-colors:none) {
+  html:root :is(button,[role="button"]):is(
+    [aria-label="与 Claude 语音对话"],[aria-label="Talk to Claude" i],
+    [title="与 Claude 语音对话"],[title="Talk to Claude" i]
+  ) {display:none!important}
+}

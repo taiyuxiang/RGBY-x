@@ -1,0 +1,860 @@
+/* RGBY-x / RGBY-Codex · Mint #74AA9C. Codex for Windows. Keep layout, sizing and controls with the client. */
+html[data-kick75] {
+  --k-red:#FF4D3D; --k-yellow:#FFD22E; --k-green:#22D37E; --k-blue:#2E8BFF;
+  --k-shell:var(--color-surface,var(--app-color-background-surface,#1a1a1a)); --k-main:var(--k-shell); --k-input:#363636;
+  --k-ink:var(--color-text-primary,#C9C9C9);
+  --k-mint:#74AA9C;
+  --k-send-glyph:path("M9.33467 16.6663V4.93978L4.6374 9.63704L4.1667 9.16634L3.69599 8.69661L9.52998 2.86263L9.63447 2.77767C9.8925 2.60753 10.2433 2.63564 10.4704 2.86263L16.3034 8.69661L16.3884 8.80111C16.5588 9.05922 16.5306 9.40982 16.3034 9.63704C16.0762 9.86414 15.7255 9.89242 15.4675 9.722L15.363 9.63704L10.6647 4.9388V16.6663C10.6647 17.0336 10.367 17.3314 9.99971 17.3314C9.63259 17.3312 9.33467 17.0335 9.33467 16.6663ZM4.6374 9.63704C4.3777 9.89674 3.95569 9.89674 3.69599 9.63704C3.43657 9.37744 3.43668 8.95628 3.69599 8.69661L4.6374 9.63704Z");
+  --k-ui:"RGBY Dash","RGBY UI","Open Sans","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",serif;
+  --k-code:"RGBY Mono","JetBrains Mono","RGBY Han","Source Han Serif SC","Source Han Serif CN","思源宋体",monospace;
+  --k-band:linear-gradient(90deg,var(--k-red) 0% 25%,var(--k-blue) 25% 50%,var(--k-yellow) 50% 75%,var(--k-green) 75% 100%);
+  --font-mono:var(--k-code)!important;
+  --font-code-size:var(--codex-chat-font-size,14px)!important;
+  --codex-chat-code-font-size:var(--codex-chat-font-size,14px)!important;
+  --font-sans:var(--k-ui)!important;
+  --font-ui-family:var(--k-ui)!important;
+  --font-code-family:var(--k-code)!important;
+  --font-openai-sans:var(--k-ui)!important;
+}
+@media (forced-colors:none) {
+  /* The shell, panes and scroll fades use the app's own surface tokens. */
+  html[data-kick75] :is(body,[data-app-shell-frame],aside.app-shell-left-panel) {
+    --color-surface:var(--k-shell)!important;
+    --color-token-main-surface-primary:var(--k-shell)!important;
+    background-color:var(--k-shell)!important;
+    color:var(--k-ink)!important;
+    font-family:var(--k-ui)!important;
+  }
+  /* Match the Windows menu strip to the sidebar, without the native shell wash. */
+  html[data-kick75] [data-app-shell-frame] {
+    background-image:none!important;
+    --codex-titlebar-tint:var(--k-shell)!important;
+    --app-shell-sidebar-divider:transparent!important;
+  }
+  html[data-kick75] :is(main[data-app-shell-main-surface],main.main-surface,.thread-scroll-container) {
+    --color-surface:var(--k-main)!important;
+    --color-token-main-surface-primary:var(--k-main)!important;
+    --color-background-primary-surface:var(--k-main)!important;
+    background-color:var(--k-main)!important;
+    color:var(--k-ink)!important;
+  }
+  html[data-kick75] :is(main[data-app-shell-main-surface], [data-app-shell-surface-backing]) {
+    border-start-start-radius:0!important;
+    border-end-start-radius:0!important;
+  }
+  html[data-kick75] [data-app-shell-surface-backing]::after {box-shadow:none!important}
+  html[data-kick75] main [data-app-shell-fade] {color:var(--k-main)!important}
+  html[data-kick75] main [data-includes-composer] [class*="footer-"]:has([data-thread-composer-backdrop]) {--color-surface:var(--k-main)!important}
+  /* Fade to the same canvas *above* the editor, so a scrolled paragraph
+     cannot show through the four open corners of the rounded surface. */
+  html[data-kick75] main [data-includes-composer] [class^="footer-"]:has([data-thread-composer-backdrop] [data-composer-body]):not(:has(.composer-question-open))::before {
+    top:-16px!important;bottom:0!important;height:auto!important;
+    background:linear-gradient(to bottom,transparent,var(--k-main) 16px)!important;
+    pointer-events:none!important;
+  }
+  html[data-kick75] .thread-scroll-container:focus-visible + [class*="peer-focus-visible/transcript:ring"] {
+    box-shadow:none!important;
+  }
+
+  /* Match the normal text color, rather than painting individual icons. */
+  html[data-kick75] :is(aside.app-shell-left-panel,[data-app-shell-frame] [data-orientation="horizontal"],:is([data-codex-composer-root],[data-composer-body]),[data-turn-transcript]) {
+    --color-text:var(--k-ink)!important;
+    --color-text-secondary:var(--k-ink)!important;
+    --color-text-tertiary:var(--k-ink)!important;
+    --color-text-emphasis:var(--k-ink)!important;
+  }
+  html[data-kick75] :is([data-turn-transcript], [data-message-author-role], [class*="markdown"], .ProseMirror) {
+    font-family:var(--k-ui)!important;
+    color:var(--k-ink)!important;
+  }
+  html[data-kick75] :is([data-turn-transcript] p,[data-turn-disclosure-button],[data-thinking="true"],[data-turn-disclosure-button] svg,[data-turn-disclosure-button] span,[data-testid="home-icon"],[data-testid="home-icon"] svg) {
+    color:var(--k-ink)!important;
+  }
+  html[data-kick75] :is(pre,code,kbd,pre *,code *,.cm-content) {font-family:var(--k-code)!important}
+  /* Inline code normally uses 0.92em. Match the chat size instead. */
+  html[data-kick75] :is([data-turn-transcript],[data-markdown-text-style],[data-message-author-role],.ProseMirror) :is([class*="InlineCode-"],pre,code,.cm-content) {
+    font-size:var(--codex-chat-font-size,14px)!important;
+  }
+  /* Show each inline color sample without the translucent light rim. */
+  html[data-kick75] [data-hex-color-swatch] {border:0!important}
+  /* Web links, app links and inline file references use different renderers. */
+  html[data-kick75] :is([data-turn-transcript],[data-message-author-role],[class*="markdown"]) {
+    --link-primary-text-color:var(--k-mint)!important;
+    --link-primary-text-color-hover:var(--k-mint)!important;
+    --color-text-accent:var(--k-mint)!important;
+  }
+  html[data-kick75] :is([data-turn-transcript],[data-message-author-role],[class*="markdown"])
+    :is(a[href],[role="link"],[data-prompt-link-href],[data-file-reference],.text-link-primary,button.text-accent),
+  html[data-kick75] :is([data-turn-transcript],[data-message-author-role],[class*="markdown"])
+    :is(a[href],[role="link"],[data-prompt-link-href],[data-file-reference],.text-link-primary,button.text-accent) :is(span,svg,strong,code) {
+    --inline-mention-underline:none!important;
+    --inline-mention-color:var(--k-mint)!important;
+    color:var(--k-mint)!important;
+    font-weight:inherit!important;
+    text-decoration-line:none!important;
+  }
+  html[data-kick75] :is([data-turn-transcript],[data-message-author-role],[class*="markdown"])
+    :is(a[href],[role="link"],[data-prompt-link-href],[data-file-reference],.text-link-primary,button.text-accent):focus-visible {
+    outline:1px solid var(--k-mint)!important;outline-offset:2px;
+  }
+  /* Keep the relational check on each element itself. Nesting the span below :has()
+     makes unrelated editor changes re-evaluate a broad set of descendants.
+     In assistant text, drop only the generic folded-page glyph, not other file types.
+     A table cell may lay the same mention out as an icon column plus a label. */
+  html[data-kick75] :is([data-turn-response="answer"],[data-turn-response="commentary"],[data-message-author-role="assistant"])
+    [data-file-reference] [data-layout="inline-flow"]:has(> span:first-child:not(:only-child) > svg[data-user-message-file-icon="workspace"][viewBox="0 0 10 10"] > path[fill-rule="evenodd"]:only-child) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html[data-kick75] :is([data-turn-response="answer"],[data-turn-response="commentary"],[data-message-author-role="assistant"])
+    [data-file-reference] [data-layout="inline-flow"] > span:first-child:not(:only-child):has(> svg[data-user-message-file-icon="workspace"][viewBox="0 0 10 10"] > path[fill-rule="evenodd"]:only-child) {display:none!important}
+  html[data-kick75] :is([data-turn-transcript],[class*="markdown"]) pre {background-color:#232323!important;border-color:#444!important}
+  html[data-kick75] [data-app-shell-frame] [data-orientation="horizontal"] :is(button,[role="menuitem"]):not(:disabled,[aria-disabled="true"]),
+  html[data-kick75] aside.app-shell-left-panel :is([data-app-action-sidebar-thread-row],[data-thread-title],[data-sidebar-destination],[data-app-action-sidebar-section-toggle],.sidebar-item,[data-interactive-row-button],button:not(:disabled,[aria-disabled="true"]) svg),
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) :is([data-composer-navigation-target],[data-composer-navigation-target] :is(span,svg),button.no-drag svg.text-default) {
+    color:var(--k-ink)!important;
+  }
+
+  /* Cover new and continuing chats in every locale; hide only the generated prompt, never the editor or its accessible label. */
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) .ProseMirror :is(.placeholder,[data-empty-paragraph])[data-placeholder]::before {
+    content:none!important;
+  }
+
+  /* Square the native clipping layer, editor body and ring together. */
+  html[data-kick75] [data-composer-surface-variant]:has([data-composer-body]) {
+    border-radius:0!important;
+    --composer-layout-surface-background:var(--k-input)!important;
+    --composer-layout-surface-fill:var(--k-input)!important;
+    --composer-layout-surface-shadow:0 3px 12px rgb(0 0 0 / 12%)!important;
+  }
+  html[data-kick75] :is([data-composer-body],.composer-surface-chrome:not(:has([data-composer-body]))) {
+    position:relative!important;
+    border-radius:0!important;
+    background-color:var(--k-input)!important;
+  }
+  html[data-kick75] [data-composer-surface-variant]:has([data-composer-body]):not([class*="HomeComposer-"]) > [data-composer-body]:not([class*="ComposerSurface-"]) {
+    background-color:transparent!important;
+  }
+  html[data-kick75] :is([data-composer-body],.composer-surface-chrome:not(:has([data-composer-body])))::after {
+    content:""!important;position:absolute!important;inset:0!important;
+    pointer-events:none!important;z-index:2!important;box-sizing:border-box!important;
+    border-radius:0!important;
+    /* Four thin strips; no full-surface mask over the text editor. */
+    --k-edge:1.6px;
+    background:
+      var(--k-band) top / 100% var(--k-edge) no-repeat,
+      var(--k-band) bottom / 100% var(--k-edge) no-repeat,
+      linear-gradient(var(--k-red) 0 0) left / var(--k-edge) 100% no-repeat,
+      linear-gradient(var(--k-green) 0 0) right / var(--k-edge) 100% no-repeat!important;
+    mask:none!important;
+  }
+  /* Match the action, not the shared button size. Stop and dictation are round. */
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-trailing-controls])
+    button.size-token-button-composer:is(
+      [aria-label="发送"],[aria-label="发送消息"],[aria-label="排队"],[aria-label="引导"],
+      [aria-label="傳送"],[aria-label="傳送訊息"],[aria-label="加入佇列"],[aria-label="引導"],
+      [aria-label="Send" i],[aria-label="Send message" i],[aria-label="Queue" i],[aria-label="Steer" i],
+      :has(svg.icon-primary-action path[d^="M9.33467 16.6663"])
+    ):not([data-k75-google-mic],[data-dictation-button],[data-k75-speech-action],[aria-label^="Stop" i],[aria-label^="停止"]) {
+    border-radius:0!important;
+  }
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) button:has(svg.icon-primary-action):not(:disabled) {
+    color:var(--k-ink)!important;background-color:#484848!important;
+  }
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) button:has(svg.icon-primary-action):not(:disabled):hover {background-color:#525252!important}
+
+  /* Mint means a message can go out. Send, queue and steer share this button with stop and voice. */
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input])
+    button.size-token-button-composer:is(
+      [aria-label="发送"],[aria-label="发送消息"],[aria-label="排队"],[aria-label="引导"],
+      [aria-label="傳送"],[aria-label="傳送訊息"],[aria-label="加入佇列"],[aria-label="引導"],
+      [aria-label="Send" i],[aria-label="Send message" i],[aria-label="Queue" i],[aria-label="Steer" i]
+    ):not(:disabled,[aria-disabled="true"],[aria-busy="true"],[data-composer-voice-start="true"]) {
+    background-color:var(--k-mint)!important;
+    color:#161616!important;
+    & svg {color:inherit!important}
+    &:hover {background-color:color-mix(in srgb,var(--k-mint) 89%,white)!important}
+  }
+
+  /* Match the pending submit spinner, not disabled drafts, dictation or stop. */
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input],[data-composer-trailing-controls])
+    button.size-token-button-composer[aria-busy="true"]:is(
+      [aria-label="发送"],[aria-label="发送消息"],[aria-label="排队"],[aria-label="引导"],
+      [aria-label="傳送"],[aria-label="傳送訊息"],[aria-label="加入佇列"],[aria-label="引導"],
+      [aria-label="Send" i],[aria-label="Send message" i],[aria-label="Queue" i],[aria-label="Steer" i]
+    ):not([data-composer-voice-start],[data-k75-google-mic],[data-dictation-button],[data-k75-speech-action]),
+  html[data-kick75] :is([data-selected-text-annotation-editor],[data-browser-comment-editor-surface],[data-comment-reply-composer])
+    button[data-browser-comment-submit][aria-busy="true"]:has([data-loading-indicator]):not([data-dictation-button],[data-k75-google-mic],[data-k75-speech-action]) {
+    background-color:var(--k-mint)!important;
+    color:#161616!important;
+    & :is([data-loading-indicator],svg) {color:inherit!important}
+  }
+
+  /* Recents rotates on promotion; other groups inherit their fixed list slots. */
+  html[data-kick75] aside [role="list"] > [role="listitem"]:nth-child(4n+1 of [role="listitem"]),
+  html[data-kick75] aside [data-k75-tone="red"] {--row-accent:var(--k-red);--row-depth:33%}
+  html[data-kick75] aside [role="list"] > [role="listitem"]:nth-child(4n+2 of [role="listitem"]),
+  html[data-kick75] aside [data-k75-tone="blue"] {--row-accent:var(--k-blue);--row-depth:33%}
+  html[data-kick75] aside [role="list"] > [role="listitem"]:nth-child(4n+3 of [role="listitem"]),
+  html[data-kick75] aside [data-k75-tone="yellow"] {--row-accent:var(--k-yellow);--row-depth:25%}
+  html[data-kick75] aside [role="list"] > [role="listitem"]:nth-child(4n+4 of [role="listitem"]),
+  html[data-kick75] aside [data-k75-tone="green"] {--row-accent:var(--k-green);--row-depth:28%}
+  html[data-kick75] aside :is([data-app-action-sidebar-thread-row],[data-sidebar-archive-chatgpt-id]) {
+    --row-color:var(--row-accent,#AAA);
+    --row-fill:color-mix(in srgb,var(--row-color) var(--row-depth,25%),var(--k-shell));
+    background-color:transparent!important;
+    box-shadow:none!important;
+  }
+  /* Only open conversations stay lit. Background tasks retain their dots. */
+  html[data-kick75] aside :is([data-app-action-sidebar-thread-row],[data-sidebar-archive-chatgpt-id]):is(
+    :hover,[aria-current="page"],[data-app-action-sidebar-thread-active="true"],[data-k75-peer]
+  ) {
+    background-color:var(--row-fill)!important;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html[data-kick75] aside :is([data-app-action-sidebar-thread-row],[data-sidebar-archive-chatgpt-id]) {transition:background-color 100ms ease-out!important}
+  }
+
+  /* Native controls and portals, including elements inserted after startup.
+     Exempt circular controls by role/class, not by measuring live geometry. */
+  html[data-kick75] body :where(div,span,a,button,section,article,aside,main,nav,header,footer,form,
+    label,dialog,details,summary,ul,ol,li,figure,blockquote,pre,code,kbd,table,th,td,input,textarea,
+    select,img,video,canvas,[role="menuitem"],[role="tooltip"],[class*="rounded-"]):not(:where(
+      [data-pill][data-uniform],img.rounded-full,[role="radio"],input[type="radio"],
+      [data-control-group]:not(:has(> :nth-child(2))),button.button-toolbar.aspect-square,
+      [data-dictation-button],[data-composer-navigation-target="add-context"],[data-k75-hide-full],
+      .rounded-full:is(.aspect-square,[class^="size-"],[class*=" size-"],.w-8.h-8,.w-8.h-full),
+      [style*="border-radius: 50%;"],[style*="border-radius:50%;"]
+    )) {
+    border-radius:0!important;
+  }
+  html[data-kick75] body :is(button,[data-control-group],[data-interactive-row-button],blockquote,.sidebar-item)::before,
+  html[data-kick75] body :is(button,[data-control-group],[data-interactive-row-button],blockquote,.sidebar-item)::after {
+    border-radius:inherit!important;
+  }
+  html[data-kick75] button[role="switch"] > span > span[class*="--switch-thumb-color"],
+  html[data-kick75] [data-user-message-bubble],
+  html[data-kick75] [data-message-image],
+  html[data-kick75] [data-message-image] img,
+  html[data-kick75] [data-local-conversation-user-anchor] [data-thread-navigation-content] :is(button:has(> img.object-cover),img.object-cover),
+  html[data-kick75] [data-composer-attachments] :is(img.object-cover,button:has(> img.object-cover),.composer-attachment-surface.overflow-hidden:has(img),.composer-attachment-surface.pointer-events-none),
+  html[data-kick75] img.composer-attachment-surface.object-cover {
+    border-radius:0!important;
+  }
+
+  /* Persistent working timer: outline and moving trace both use currentColor. */
+  html[data-kick75] [role="timer"] > .text-persistent[aria-hidden="true"] {
+    color:var(--k-mint)!important;
+  }
+
+  /* Only recolor the selected power range and its label, not the white thumb or the composer border. */
+  html[data-kick75] [data-model-picker-power-slider] {
+    --blue-400:var(--k-mint)!important;
+    --color-persistent-solid:var(--k-mint)!important;
+  }
+  /* Ultra and Persistent paint gradients over the mint range. Expose the same
+     fill in both renderers, leaving the thumb, particle layer and clip intact. */
+  html[data-kick75] [data-model-picker-power-slider] [data-persistent="true"][class*="Gradient-"],
+  html[data-kick75] [data-model-picker-power-slider] [data-highlighted="true"] [class*="Gradient-"],
+  html[data-kick75] [data-model-picker-power-slider] [class*="MaxEffects-"] [class*="Mask-"],
+  html[data-kick75] [data-model-picker-power-slider-orbit-field] [class*="TintedMask-"] {
+    opacity:0!important;
+  }
+  /* Both power controls (drag handle and infinity) share this thumb. */
+  html[data-kick75] [data-model-picker-power-slider] :is([class^="Thumb-"],[class*=" Thumb-"]) {
+    border-radius:0!important;
+  }
+  /* The animated picker paints a circular SVG over transparent native handles.
+     Show the actual square handles without changing hit areas, motion or glyphs. */
+  html[data-kick75] [data-model-picker-power-slider] [data-lenses="true"] [data-model-picker-power-slider-orbit-field] > svg[class*="Lenses-"] {
+    visibility:hidden!important;
+  }
+  html[data-kick75] [data-model-picker-power-slider] [data-lenses="true"]:has([data-model-picker-power-slider-orbit-field] > svg[class*="Lenses-"]) [class*="ThumbWrapper-"] {
+    opacity:1!important;
+  }
+  html[data-kick75] [data-model-picker-power-slider] [data-lenses="true"]:has([data-model-picker-power-slider-orbit-field] > svg[class*="Lenses-"]) [data-variant="orbit"] [class*="SingleTick-"][data-joining="true"] {
+    background-color:var(--white,#fff)!important;
+    border-color:var(--color-border-strong)!important;
+    border-radius:0!important;
+  }
+  html[data-kick75] [data-model-picker-power-slider] :is([class^="Range-"],[class^="Fill-"]) {
+    background:var(--k-mint)!important;
+  }
+  html[data-kick75] [data-model-picker-view-toggle] [class*="ViewToggleEffortLabel-"]:not([data-power-disabled="true"]) {
+    color:var(--k-mint)!important;
+  }
+  html[data-kick75] :is([class*="FastModeToggle-"],[class*="FastModeToggleContent-"],[class*="FastModeToggleContent-"] svg,
+    [class*="ViewToggleModelLabel-"],[class*="ViewToggleIcon-"],
+    [class*="ResetToDefault-"]:not([data-disabled],[aria-disabled="true"])) {
+    color:var(--k-ink)!important;
+  }
+
+  /* The icon stays pointer-transparent so the built-in multi-line panel stays closed.
+     Its dedicated parent span receives hover; the adjacent model button is unchanged. */
+  html[data-kick75] #k75-usage-tooltip {
+    position:fixed;z-index:2147483647;pointer-events:none!important;
+    width:max-content;max-width:calc(100vw - 12px);box-sizing:border-box;
+    white-space:nowrap;user-select:none;margin:0;padding:.42em .78em;
+    background:#262626;color:var(--k-ink);border:1px solid #414141;
+    border-radius:0;box-shadow:0 3px 10px #0003;
+    font-family:var(--k-ui)!important;font-weight:400;line-height:1.45;
+    font-variant-numeric:tabular-nums;letter-spacing:normal;
+  }
+
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) [role="img"][aria-label*="%"]:has(> svg > circle[stroke-dasharray="100"][stroke-dashoffset]),
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) [role="img"][aria-label*="%"] > svg:has(> circle[stroke-dasharray="100"][stroke-dashoffset]),
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) [role="img"][aria-label*="%"] > svg > circle[stroke-dasharray="100"][stroke-dashoffset] {
+    pointer-events:none!important;
+  }
+  /* The visible capitals in Source Han Serif sit below the line box centre. */
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) [role="img"][aria-label*="%"]:has(> svg > circle[stroke-dasharray="100"][stroke-dashoffset]) {
+    translate:0 .75px!important;
+  }
+
+  /* Match unread dots to the message text, not the global accent. */
+  html[data-kick75] aside :is([data-app-action-sidebar-thread-row],[data-sidebar-archive-chatgpt-id]) .rounded-full.bg-unread {
+    background-color:var(--k-ink)!important;
+  }
+
+  /* The selection toolbar paints its back plate separately from its logical
+     start/end button corners. Clear both, including the native hover layer. */
+  html[data-kick75] [data-selection-popup] > [data-selection-popup-surface],
+  html[data-kick75] [data-selection-popup="actions"] [role="presentation"],
+  html[data-kick75] [data-selection-popup="actions"] [role="presentation"] > :is(button,[role="button"]),
+  html[data-kick75] [data-selection-popup="actions"] [role="presentation"] > :is(button,[role="button"])::before,
+  html[data-kick75] [data-selection-popup="actions"] [role="presentation"] > :is(button,[role="button"])::after {
+    --segment-edge-radius:0px!important;
+    border-radius:0!important;
+    border-start-start-radius:0!important;
+    border-end-start-radius:0!important;
+    border-start-end-radius:0!important;
+    border-end-end-radius:0!important;
+  }
+
+  /* The selection editor sets all three properties inline, below the app shell. */
+  html[data-kick75] [data-selected-text-annotation-editor],
+  html[data-kick75] [data-selected-text-annotation-editor] :is(form,[style*="--font-sans"],[data-browser-comment-editor-surface]) {
+    --font-sans:var(--k-ui)!important;
+    --font-ui-family:var(--k-ui)!important;
+    font-family:var(--k-ui)!important;
+  }
+  html[data-kick75] [data-selected-text-annotation-editor] :is(button,textarea,input,[contenteditable="true"],[role="textbox"]) {
+    font-family:var(--k-ui)!important;
+  }
+
+  /* The client crossfades two labels in one grid cell. Let its animations
+     finish, but never paint the retired label on top of the active one. */
+  html[data-kick75] [data-live-response-surface] [data-activity-text-slot] [data-activity-outgoing] {
+    opacity:0!important;
+  }
+  /* Only this label opts into motion. Its original line box, native
+     transitions and all other reduced-motion settings are untouched. */
+  html[data-kick75] [data-activity-text-slot] [data-k75-thinking]:has(> [data-k75-letters]) {
+    min-inline-size:6em;
+    -webkit-text-fill-color:transparent!important;
+  }
+  html[data-kick75] [data-k75-thinking] > [class*="cadencedShimmerSweep-"] {
+    visibility:hidden!important;
+  }
+  html[data-kick75] [data-k75-thinking] > [data-k75-letters] {
+    display:flex;
+    position:absolute;
+    inset:0 auto 0 0;
+    width:max-content;
+    white-space:nowrap;
+    font-family:var(--k-ui)!important;
+    letter-spacing:normal;
+    pointer-events:none;
+    user-select:none;
+  }
+  html[data-kick75] [data-k75-letters] > [data-k75-glyph] {
+    display:block;
+    flex:0 0 auto;
+    -webkit-text-fill-color:var(--k-ink)!important;
+    animation:k75-glyph-lift 1.5s ease-in-out var(--k-delay,0ms) infinite both!important;
+  }
+  html[data-kick75] [data-k75-glyph]::before {content:attr(data-k75-glyph)}
+  @keyframes k75-glyph-lift {
+    0%,26%,100% {transform:translateY(0)}
+    13% {transform:translateY(-.12em)}
+  }
+
+  /* Keep the permission menu keyboard-accessible and show other modes normally. */
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) [data-k75-hide-full]:not(:focus-visible):not([aria-expanded="true"]) {
+    position:absolute!important;
+    inline-size:1px!important;
+    min-inline-size:0!important;
+    block-size:1px!important;
+    padding:0!important;
+    overflow:hidden!important;
+    clip-path:inset(50%)!important;
+    pointer-events:none!important;
+  }
+}
+
+/* Only reply-side annotation jump buttons, not source links or comment editors. */
+html[data-kick75] button[type="button"][aria-label].cursor-interaction.align-baseline.text-link-primary.underline-offset-2[class~="hover:decoration-dashed"]:not([data-selection-popup] *,[data-selected-text-annotation-editor] *) {
+  display:none!important;
+}
+
+/* Only the empty composer's primary voice entry. The real send/stop/queue
+   controls remain entirely native. Keep the occupied slot, but not its action. */
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"],.size-token-button-composer[aria-label="开启语音聊天"],.size-token-button-composer[aria-label="開始語音對話"],.size-token-button-composer[aria-label="開始新的語音對話"],.size-token-button-composer:has(> svg > path[d^="M7.1179 16.6671"],> svg > path[d^="M6.45 1.9125c"]):not([aria-label="发送"],[aria-label="停止"],[aria-label="排队"],[aria-label="引导"],[aria-label="继续"],[aria-label="Send" i],[aria-label="Stop" i],[aria-label="Queue" i],[aria-label="Steer" i],[aria-label="Resume" i])) {
+  position:relative!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  opacity:1!important;
+  transition:none!important;
+  animation:none!important;
+}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"],.size-token-button-composer[aria-label="开启语音聊天"],.size-token-button-composer[aria-label="開始語音對話"],.size-token-button-composer[aria-label="開始新的語音對話"],.size-token-button-composer:has(> svg > path[d^="M7.1179 16.6671"],> svg > path[d^="M6.45 1.9125c"]):not([aria-label="发送"],[aria-label="停止"],[aria-label="排队"],[aria-label="引导"],[aria-label="继续"],[aria-label="Send" i],[aria-label="Stop" i],[aria-label="Queue" i],[aria-label="Steer" i],[aria-label="Resume" i])) > * { display:none!important }
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"],.size-token-button-composer[aria-label="开启语音聊天"],.size-token-button-composer[aria-label="開始語音對話"],.size-token-button-composer[aria-label="開始新的語音對話"],.size-token-button-composer:has(> svg > path[d^="M7.1179 16.6671"],> svg > path[d^="M6.45 1.9125c"]):not([aria-label="发送"],[aria-label="停止"],[aria-label="排队"],[aria-label="引导"],[aria-label="继续"],[aria-label="Send" i],[aria-label="Stop" i],[aria-label="Queue" i],[aria-label="Steer" i],[aria-label="Resume" i]))::before,
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"],.size-token-button-composer[aria-label="开启语音聊天"],.size-token-button-composer[aria-label="開始語音對話"],.size-token-button-composer[aria-label="開始新的語音對話"],.size-token-button-composer:has(> svg > path[d^="M7.1179 16.6671"],> svg > path[d^="M6.45 1.9125c"]):not([aria-label="发送"],[aria-label="停止"],[aria-label="排队"],[aria-label="引导"],[aria-label="继续"],[aria-label="Send" i],[aria-label="Stop" i],[aria-label="Queue" i],[aria-label="Steer" i],[aria-label="Resume" i]))::after {
+  content:""!important;
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  pointer-events:none!important;
+  box-sizing:border-box!important;
+  inset:0!important;
+  margin:auto!important;
+  border:0!important;
+  transform:none!important;
+  animation:none!important;
+  box-shadow:none!important;
+}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"],.size-token-button-composer[aria-label="开启语音聊天"],.size-token-button-composer[aria-label="開始語音對話"],.size-token-button-composer[aria-label="開始新的語音對話"],.size-token-button-composer:has(> svg > path[d^="M7.1179 16.6671"],> svg > path[d^="M6.45 1.9125c"]):not([aria-label="发送"],[aria-label="停止"],[aria-label="排队"],[aria-label="引导"],[aria-label="继续"],[aria-label="Send" i],[aria-label="Stop" i],[aria-label="Queue" i],[aria-label="Steer" i],[aria-label="Resume" i]))::before {
+  width:100%!important;
+  height:100%!important;
+  border-radius:0!important;
+  background:#474747!important;
+}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"],.size-token-button-composer[aria-label="开启语音聊天"],.size-token-button-composer[aria-label="開始語音對話"],.size-token-button-composer[aria-label="開始新的語音對話"],.size-token-button-composer:has(> svg > path[d^="M7.1179 16.6671"],> svg > path[d^="M6.45 1.9125c"]):not([aria-label="发送"],[aria-label="停止"],[aria-label="排队"],[aria-label="引导"],[aria-label="继续"],[aria-label="Send" i],[aria-label="Stop" i],[aria-label="Queue" i],[aria-label="Steer" i],[aria-label="Resume" i]))::after {
+  /* Use the native send glyph's 20-unit path and .icon-primary-action sizing. */
+  width:20px!important;
+  height:20px!important;
+  background:#a6a6a6!important;
+  clip-path:var(--k-send-glyph)!important;
+  scale:0.8!important;
+  @supports (scale:calc(16px / 20px)) {
+    scale:calc(var(--icon-primary-action-size,16px) / 20px)!important;
+  }
+}
+
+/* k75 call | begin: no call icon in the message box, not for a single frame.
+   Codex turns its call icon into the arrow (first letter typed) or the square
+   (just sent) with an animation of about half a second that starts from the
+   four bars. The button remembers for .6s that it was the call button, and in
+   that time the finished arrow or square is drawn. Send <-> stop is untouched. */
+@property --k75-call {syntax:"<number>";inherits:true;initial-value:0}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button.size-token-button-composer:has(> svg > path:nth-child(4):last-child) {transition:--k75-call 0s linear .6s}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:is([data-composer-voice-start="true"],.size-token-button-composer[aria-label="Start voice chat" i],.size-token-button-composer[aria-label="Start new voice chat" i],.size-token-button-composer[aria-label="开始语音聊天"],.size-token-button-composer[aria-label="开始新的语音聊天"],.size-token-button-composer[aria-label="开启语音聊天"],.size-token-button-composer[aria-label="開始語音對話"],.size-token-button-composer[aria-label="開始新的語音對話"],.size-token-button-composer:has(> svg > path[d^="M7.1179 16.6671"],> svg > path[d^="M6.45 1.9125c"]):not([aria-label="发送"],[aria-label="停止"],[aria-label="排队"],[aria-label="引导"],[aria-label="继续"],[aria-label="Send" i],[aria-label="Stop" i],[aria-label="Queue" i],[aria-label="Steer" i],[aria-label="Resume" i])) {--k75-call:1}
+@container style(--k75-call:1) {
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button.size-token-button-composer > svg:has(> path:nth-child(4):last-child) {
+    transform:none!important;
+    & > path:nth-child(1) {d:path("M9.335 16.667L9.335 4.5C9.335 4.1327 9.6327 3.835 10 3.835C10.3673 3.835 10.665 4.1327 10.665 4.5L10.665 16.667C10.665 17.0343 10.3673 17.332 10 17.332C9.6327 17.332 9.335 17.0343 9.335 16.667Z")!important}
+    & > path:nth-child(2) {d:path("M10.4703 3.8032L4.6373 9.6372C4.3776 9.8969 3.9565 9.8969 3.6968 9.6373C3.4371 9.3776 3.4371 8.9565 3.6967 8.6968L9.5297 2.8628C9.7894 2.6031 10.2105 2.6031 10.4702 2.8627C10.7299 3.1224 10.7299 3.5435 10.4703 3.8032Z")!important}
+    & > path:nth-child(3) {d:path("M15.3627 9.6372L9.5297 3.8032C9.2701 3.5435 9.2701 3.1224 9.5298 2.8627C9.7895 2.6031 10.2106 2.6031 10.4703 2.8628L16.3033 8.6968C16.5629 8.9565 16.5629 9.3776 16.3032 9.6373C16.0435 9.8969 15.6224 9.8969 15.3627 9.6372Z")!important}
+    & > path:nth-child(4) {display:none!important}
+  }
+  html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button.size-token-button-composer:is([aria-label^="停止"],[aria-label^="Stop" i]) > svg:has(> path:nth-child(4):last-child) {
+    transform:rotate(90deg)!important;
+    & > path:nth-child(1) {d:path("M4.5 14.25L4.5 5.75C4.5 5.0596 5.0596 4.5 5.75 4.5L14.25 4.5C14.9404 4.5 15.5 5.0596 15.5 5.75L15.5 14.25C15.5 14.9404 14.9404 15.5 14.25 15.5L5.75 15.5C5.0596 15.5 4.5 14.9404 4.5 14.25Z")!important}
+    & > path:not(:first-child) {display:none!important}
+  }
+}
+/* A dot chat has a second call button beside Send. */
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-input]) button:not(.size-token-button-composer):is([aria-label="Start voice chat" i],[aria-label="Start new voice chat" i],[aria-label="开始语音聊天"],[aria-label="开始新的语音聊天"],[aria-label="开启语音聊天"],[aria-label="開始語音對話"],[aria-label="開始新的語音對話"]) {display:none!important}
+/* k75 call | end */
+
+/* The primary stop, mic and recording controls are discs in both editors.
+   Keep the glyphs and native enabled/disabled and click handlers intact. */
+html[data-kick75] [data-k75-speech-strip] button:is([data-k75-speech-action="cancel"],[data-k75-speech-action="stop"]),
+html[data-kick75] [data-dictation-recording-controls] button[data-uniform],
+html[data-kick75] button:is([data-k75-google-mic],[data-k75-mic-state],[data-dictation-button]),
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body],[data-composer-trailing-controls],[data-selected-text-annotation-editor])
+  button.size-token-button-composer:is([aria-label^="Stop" i],[aria-label^="停止"],[aria-label^="中止"],:has(svg.icon-primary-action path[d^="M4.5 5.75"])) {
+  border-radius:50%!important;
+}
+
+html[data-kick75] [data-dictation-recording-controls] button.size-token-button-composer:not([data-uniform]),
+html[data-kick75] :is([data-selected-text-annotation-editor],[data-browser-comment-editor-surface],[data-comment-reply-composer])
+  button[data-browser-comment-submit]:not([data-dictation-button],[data-k75-google-mic],[aria-label^="Stop" i],[aria-label^="停止"]) {
+  border-radius:0!important;
+}
+html[data-kick75] [data-selected-text-annotation-editor] button[data-browser-comment-submit]:disabled:not([aria-busy="true"]) {
+  background-color:#474747!important;color:#a6a6a6!important;opacity:1!important
+}
+
+/* Empty annotation: reserve only a visual, noninteractive slot. The real
+   submit control (including its native tooltip and shortcut) replaces it. */
+html[data-kick75] [data-selected-text-annotation-editor] [data-browser-comment-create-actions]:not(
+  [data-k75-speech-layout],[data-k75-speech-layout] *
+):not(:has([data-browser-comment-submit],[data-k75-speech-row],[data-dictation-recording-controls],
+  [data-k75-mic-state],[data-dictation-button="starting"],[data-dictation-button="dictating"],
+  [data-dictation-button="transcribing"],button[type="submit"])) {
+  --k-idle-size:var(--spacing-token-button-composer,28px);
+  &::after {
+    content:""!important;flex:none!important;display:block!important;pointer-events:none!important;
+    width:var(--k-idle-size)!important;height:var(--k-idle-size)!important;background:#474747!important;
+    border-radius:0!important
+  }
+  &::before {
+    content:""!important;display:block!important;position:absolute!important;pointer-events:none!important;
+    inset-inline-end:calc((var(--k-idle-size) - 20px) / 2)!important;top:calc(50% - 10px)!important;
+    z-index:1!important;
+    width:20px!important;
+    height:20px!important;
+    background:#a6a6a6!important;
+    clip-path:var(--k-send-glyph)!important;
+    scale:0.8!important;
+    @supports (scale:calc(16px / 20px)) {
+      scale:calc(var(--icon-primary-action-size,16px) / 20px)!important;
+    }
+  }
+}
+
+/* Share the 8px inset: 1.6px frame + 6.4px clear space. Keep the row width on standard composers. */
+html[data-kick75] [data-composer-trailing-controls] .flex.items-center:has(
+  > button[data-k75-google-mic]:not([data-k75-mini-mic]):first-child + button.size-token-button-composer:last-child
+) {
+  column-gap:6.4px!important;
+  &.ms-2 {margin-inline-start:1.6px!important}
+}
+
+/* Hide only the renewal star, not payment notices or billing settings.
+   The new-chat page has its own floating slot outside the conversation toolbar. */
+html[data-kick75] [data-app-shell-control-edge] .gap-toolbar-action > div:has(
+  > div:only-child > .contents:only-child > [data-app-shell-floating-page-actions]:only-child
+  > [data-viewer-density]:only-child > [data-control-group]:only-child
+  > button.text-text-header-upgrade:only-child:not([aria-haspopup]) svg :is(path[d^="M10 1.39063c0.23438"], use[href*="sparkle-fill"])
+),
+html[data-kick75] :is([data-app-shell-floating-page-actions],[data-app-shell-header-toolbar]) [data-control-group]:has(
+  > button.text-text-header-upgrade:only-child:not([aria-haspopup]) svg :is(path[d^="M10 1.39063c0.23438"], use[href*="sparkle-fill"])
+),
+html[data-kick75] :is([data-app-shell-floating-page-actions],[data-app-shell-header-toolbar]) button.text-text-header-upgrade:not([aria-haspopup]):has(
+  svg :is(path[d^="M10 1.39063c0.23438"], use[href*="sparkle-fill"])
+) {
+  display:none!important;
+}
+
+/* Equal distances, as in the Claude window beside it. The message box stands 13.2px from the left, the right and the bottom of its pane, the words
+   38px from both sides. In a wide pane both are centred and the box reaches 25px past the words on either side.
+   Codex shows the strip of marks on the left only while the words begin 48px or more from the edge of the scrolling area, so that area begins
+   35px further left, out of sight, and the words still get the room. */
+html[data-kick75] [data-thread-scroll-footer="true"] {--thread-composer-bottom-inset:13.2px!important}
+html[data-kick75] [data-thread-scroll-footer="true"] [data-thread-composer-backdrop] {
+  --k75-side:13.2px;
+  max-width:none!important;padding-inline:max(var(--k75-side),calc(50% - 393px))!important;
+}
+html[data-kick75] .thread-composer-column:has([data-composer-match-home-size]) > [data-thread-composer-backdrop] {--k75-side:5.2px}
+html[data-kick75] :has(> .thread-scroll-container > * > [data-thread-user-message-navigation-content]) {overflow-x:clip!important}
+html[data-kick75] .thread-scroll-container:has(> * > [data-thread-user-message-navigation-content]) {
+  margin-left:-35px!important;width:calc(100% + 35px)!important;max-width:none!important;
+}
+html[data-kick75] .thread-scroll-container [data-thread-user-message-navigation-content] {
+  box-sizing:border-box!important;max-width:none!important;padding-inline:16px!important;
+  width:min(768px,calc(100cqi - 59px))!important;
+  margin-left:max(47px,calc(50cqi - 366.5px))!important;margin-right:auto!important;
+}
+html[data-kick75] nav:has(> [data-thread-user-message-navigation-rail-list]) {left:clamp(5px,calc(50% - 401px),16px)!important}
+/* The scrollbar: a triangle at either end, a thumb of six pixels between them, all one grey, in the middle of the gap between the message box and
+   the edge of the window. The lower triangle ends level with the lower edge of the box. The Claude window beside it has the same bar. */
+html[data-kick75] .thread-scroll-container:has(> * > [data-thread-user-message-navigation-content]) {
+  scrollbar-width:auto!important;scrollbar-color:auto!important;
+  &::-webkit-scrollbar {width:10px!important;height:10px!important;background:transparent!important}
+  &::-webkit-scrollbar-track {background:transparent!important}
+  &::-webkit-scrollbar-corner {background:transparent!important}
+  &::-webkit-scrollbar-thumb {background:#696969!important;border:0 solid transparent!important;border-width:0 3.6px 0 .4px!important;border-radius:3.4px 6.6px 6.6px 3.4px / 3px!important;background-clip:padding-box!important;min-height:28px!important}
+  &::-webkit-scrollbar-thumb:hover {background-color:#8a8a8a!important}
+  &::-webkit-scrollbar-button {display:none!important}
+  &::-webkit-scrollbar-button:vertical:start:decrement {display:block!important;width:10px!important;height:11.2px!important;background:radial-gradient(circle at 1px 0.9px,#696969 .6px,#0000 1px) 2.4px 3.6px/2px 2px no-repeat,radial-gradient(circle at 0.94px 1.1px,#696969 .6px,#0000 1px) 0.8px 5.6px/2px 2px no-repeat,radial-gradient(circle at 1.06px 1.1px,#696969 .6px,#0000 1px) 4px 5.6px/2px 2px no-repeat,conic-gradient(from 138.97deg at 2.6px -0.829px,#0000,#696969 8deg 74.06deg,#0000 82.06deg) 0.8px 4px/5.2px 2.4px no-repeat,linear-gradient(#696969 .8px,#696969bf 0) 1.6px 6.4px/3.6px 1.2px no-repeat!important}
+  &::-webkit-scrollbar-button:vertical:end:increment {display:block!important;width:10px!important;height:20.8px!important;background:radial-gradient(circle at 1px 1.1px,#696969 .6px,#0000 1px) 2.4px 5.6px/2px 2px no-repeat,radial-gradient(circle at 0.94px 0.9px,#696969 .6px,#0000 1px) 0.8px 3.6px/2px 2px no-repeat,radial-gradient(circle at 1.06px 0.9px,#696969 .6px,#0000 1px) 4px 3.6px/2px 2px no-repeat,conic-gradient(from -41.03deg at 2.6px 3.229px,#0000,#696969 8deg 74.06deg,#0000 82.06deg) 0.8px 4.8px/5.2px 2.4px no-repeat,linear-gradient(#696969bf .4px,#696969 0) 1.6px 3.6px/3.6px 1.2px no-repeat!important}
+  &::-webkit-scrollbar-button:vertical:start:decrement:hover {background:radial-gradient(circle at 1px 0.9px,#8a8a8a .6px,#0000 1px) 2.4px 3.6px/2px 2px no-repeat,radial-gradient(circle at 0.94px 1.1px,#8a8a8a .6px,#0000 1px) 0.8px 5.6px/2px 2px no-repeat,radial-gradient(circle at 1.06px 1.1px,#8a8a8a .6px,#0000 1px) 4px 5.6px/2px 2px no-repeat,conic-gradient(from 138.97deg at 2.6px -0.829px,#0000,#8a8a8a 8deg 74.06deg,#0000 82.06deg) 0.8px 4px/5.2px 2.4px no-repeat,linear-gradient(#8a8a8a .8px,#8a8a8abf 0) 1.6px 6.4px/3.6px 1.2px no-repeat!important}
+  &::-webkit-scrollbar-button:vertical:end:increment:hover {background:radial-gradient(circle at 1px 1.1px,#8a8a8a .6px,#0000 1px) 2.4px 5.6px/2px 2px no-repeat,radial-gradient(circle at 0.94px 0.9px,#8a8a8a .6px,#0000 1px) 0.8px 3.6px/2px 2px no-repeat,radial-gradient(circle at 1.06px 0.9px,#8a8a8a .6px,#0000 1px) 4px 3.6px/2px 2px no-repeat,conic-gradient(from -41.03deg at 2.6px 3.229px,#0000,#8a8a8a 8deg 74.06deg,#0000 82.06deg) 0.8px 4.8px/5.2px 2.4px no-repeat,linear-gradient(#8a8a8abf .4px,#8a8a8a 0) 1.6px 3.6px/3.6px 1.2px no-repeat!important}
+}
+/* Words fade out under the heading; the upper triangle beside them does not. */
+html[data-kick75] main [data-app-shell-fade] {clip-path:inset(0 13.2px 0 0)!important}
+/* Only the mark itself answers the pointer, not the 36px wide row it stands in: 6px across, or as far as it reaches once it is drawn out.
+   While the marks are being dragged along the whole row counts, as Codex expects. */
+html[data-kick75] .thread-scroll-container ~ nav > [data-thread-user-message-navigation-rail-list]:not([data-scrubbing]) {
+  pointer-events:none!important;
+  & :is(button,[class*="Marker-"]) {pointer-events:none!important}
+}
+html[data-kick75] .thread-scroll-container ~ nav > [data-thread-user-message-navigation-rail-list] [class*="Marker-"]::before {
+  height:10px!important;margin-block:-4px!important;pointer-events:none;
+  background:linear-gradient(currentColor 0 0) 0 50% / 100% 2px no-repeat!important;
+}
+html[data-kick75] .thread-scroll-container:not(:active) ~ nav > [data-thread-user-message-navigation-rail-list] [class*="Marker-"]::before {pointer-events:auto}
+html[data-kick75] .thread-scroll-container ~ nav > [data-thread-user-message-navigation-rail-list][data-scrubbing],
+html[data-kick75] .thread-scroll-container ~ nav > [data-thread-user-message-navigation-rail-list][data-scrubbing] button {pointer-events:auto!important}
+/* The strength slider keeps to its plain fill and square handle. Codex throws a handful of sparks around the handle on reaching the top step and
+   lets small dots drift over the fill; the stop marks of the steps fade slowly on top of that. None of it belongs to the plain look. */
+html[data-kick75] [data-model-picker-power-slider-max-burst],
+html[data-kick75] [data-model-picker-power-slider] :is([class^="Dots-"],[class^="Orbit-"]:not([data-model-picker-power-slider-orbit-field]),[data-model-picker-power-slider-orbit-field] canvas) {
+  visibility:hidden!important;opacity:0!important;
+}
+html[data-kick75] [data-model-picker-power-slider] [class*="Tick-"]:not([class*="SingleTick-"]) {transition:none!important}
+/* k75 levels. The level beside the model in English, the same words as in the Claude window: Codex writes some of them in Chinese and others
+   (Max, Persistent) in English. The element says which level it is; the word itself stays in the page for screen readers. */
+@property --k-level-size {syntax:"<length>";inherits:true;initial-value:13px}
+html[data-kick75] :is(button[data-composer-navigation-target="reasoning"],[data-model-picker-view-toggle]) {--k-level-size:1em}
+html[data-kick75] [data-reasoning-effort]:is([data-reasoning-effort="low"],[data-reasoning-effort="medium"],[data-reasoning-effort="high"],[data-reasoning-effort="xhigh"]),html[data-kick75] [data-k75-level-name] {font-size:0!important;line-height:0!important}
+html[data-kick75] [data-reasoning-effort]:is([data-reasoning-effort="low"],[data-reasoning-effort="medium"],[data-reasoning-effort="high"],[data-reasoning-effort="xhigh"])::after,html[data-kick75] [data-k75-level-name]::after {font-size:var(--k-level-size)!important;line-height:1.5!important}
+html[data-kick75] [data-k75-level-name]::after {content:attr(data-k75-level-name)}
+html[data-kick75] [data-reasoning-effort="low"]::after {content:"Low"}
+html[data-kick75] [data-reasoning-effort="medium"]::after {content:"Medium"}
+html[data-kick75] [data-reasoning-effort="high"]::after {content:"High"}
+html[data-kick75] [data-reasoning-effort="xhigh"]::after {content:"Extra"}
+/* k75 rhythm. The row in the box has the spacing of the Claude window beside it: ring, model and microphone 20px apart (middle of the ring to the
+   words, words to the middle of the microphone; it was 21 and 26), and backgrounds that end two pixels before the next one. */
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) button[data-composer-navigation-target="reasoning"]:not([data-uniform]) {
+  padding-inline:6px!important;margin-inline:.6px -3.6px!important;
+  &:not(:focus-visible) {clip-path:inset(2px 0)}
+}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) button:is([data-dictation-button="idle"],[data-k75-google-mic]):not([data-k75-mic-state],:focus-visible) {clip-path:circle(12px)}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) button[data-composer-navigation-target="add-context"]:not(:focus-visible) {clip-path:inset(2px)}
+/* k75 toolbar. The buttons of the title bar (sidebar, back, forward) and of the heading get the square background every other button has. */
+html[data-kick75] body :is(button.button-toolbar:not(aside *),button[data-app-shell-sidebar-toggle],button[data-app-shell-sidebar-trigger],
+  [data-control-group]:not(aside *),[data-control-group]:not(aside *) > *) {
+  &,&::before,&::after {border-radius:0!important}
+}
+/* k75 context. The panel behind the ring, laid out like the one in the Claude window; the ring answers over 24px and gets a round background with the same middle. */
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) span:has(> [role="img"] > svg > circle[stroke-dasharray="100"][stroke-dashoffset]) {position:relative;cursor:pointer}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) span:has(> [role="img"] > svg > circle[stroke-dasharray="100"][stroke-dashoffset])::before {
+  content:"";position:absolute;left:50%;top:calc(50% + .75px);width:24px;height:24px;translate:-50% -50%;border-radius:50%!important;
+}
+html[data-kick75] :is([data-codex-composer-root],[data-composer-body]) span:has(> [role="img"] > svg > circle[stroke-dasharray="100"][stroke-dashoffset]):is(:hover,[data-k75-context-open])::before {background:#4d4d4d}
+html[data-kick75] #k75-context-panel {
+  position:fixed;z-index:2147483600;box-sizing:border-box;width:358px;max-width:calc(100vw - 16px);padding:8px 16px 12px;overflow-y:auto;outline:0;
+  background:#262626;color:var(--k-ink);border:1px solid #414141;border-radius:0;box-shadow:0 8px 24px #0006;
+  font-family:var(--k-ui)!important;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;scrollbar-width:thin;scrollbar-color:#696969 transparent;
+  & i {display:block;flex:none}
+  & .k75c-title {height:28px;line-height:20px}
+  & .k75c-line {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
+  & .k75c-soft {color:#a8a8a8}
+  & .k75c-bar {display:flex;gap:1px;height:4px;margin:4px 0 8px;background:#383635;overflow:hidden}
+  & .k75c-bar > i {height:4px;min-width:1px}
+  & .k75c-select {appearance:auto;height:26px;padding:0 4px;border:1px solid transparent;background:#262626;color:var(--k-ink);font:inherit;text-align:right;cursor:pointer}
+  & .k75c-row {display:flex;align-items:center;min-height:24px;font-size:13px;line-height:20px}
+  & .k75c-square {width:10px;height:10px;margin:0 13px 0 1px}
+  & .k75c-name {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9c9c9}
+  & .k75c-sub .k75c-name {padding-left:14px;color:#a8a8a8}
+  & .k75c-number {color:#a8a8a8}
+  & .k75c-share {min-width:56px;text-align:right}
+  & .k75c-gap {height:12px}
+}
+
+/* Keep that strip out of the message box. The box reports where its top edge is. A strip that fits between that edge and the
+   same distance from the top stays exactly where it was; a longer one is shortened at both ends and can still be scrolled. */
+html[data-kick75] [data-thread-scroll-footer="true"] [data-thread-composer-backdrop] {
+  --thread-composer-anchor:--thread-composer,--k75-message-box!important;
+}
+html[data-kick75] nav:has(> [data-thread-user-message-navigation-rail-list]) {
+  top:calc(100% - anchor(--k75-message-box top,100%) + 12px);
+  bottom:calc(anchor(--k75-message-box top,0px) + 12px);
+  align-self:center;
+  translate:none;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  pointer-events:none;
+  position-try-fallbacks:--k75-strip-shorter;
+}
+@position-try --k75-strip-shorter {
+  top:min(calc(100% - anchor(--k75-message-box top,100%) + 12px),25%);
+  bottom:min(calc(anchor(--k75-message-box top,0px) + 12px),75%);
+  align-self:stretch;
+}
+html[data-kick75] .thread-scroll-container:not(:active) ~ nav > [data-thread-user-message-navigation-rail-list] {
+  pointer-events:auto;
+}
+
+/* >>> k75 dot-room */
+html[data-kick75] .messaging-root:has([data-dot-composer],[data-dot-message],[data-dot-header-controls]) {--k75-dot-room:1}
+@container style(--k75-dot-room:1) {
+  html[data-kick75] .messaging-root.messaging-root .message-row.self:not(.assistant) .message-bubble {
+    --messaging-outgoing-background:var(--k-mint)!important;
+    --messaging-outgoing-foreground:#161616!important;
+  }
+}
+/* <<< k75 dot-room */
+
+/* dot: keep native send states, use the Codex accent */
+html[data-kick75] [data-dot-composer] {
+  --messaging-send-background:var(--k-mint)!important;
+  --messaging-send-foreground:#161616!important;
+  --color-background-composer-primary:var(--messaging-send-background)!important;
+  --color-text-composer-primary:var(--messaging-send-foreground)!important;
+}
+
+/* >>> k75 hover */
+/* k75 hover: Codex switches the hover background off for New chat, dot and More; give every sidebar row one.
+   Opaque, so a row inside a row does not get darker twice. Conversations keep their own colour. */
+html[data-kick75] aside.app-shell-left-panel .sidebar-item:not([data-app-action-sidebar-thread-row],[data-sidebar-archive-chatgpt-id],[aria-current="page"],[aria-disabled="true"],:disabled,[class*="Profile-"],[aria-label="Settings的个人资料"]):hover {
+  background-color:#333!important;
+}
+/* A conversation also lights up when the pointer is on its wrapper, the 1 px around it included. */
+html[data-kick75] aside.app-shell-left-panel [role="listitem"]:hover > :is(*,* > *):is([data-app-action-sidebar-thread-row],[data-sidebar-archive-chatgpt-id]) {
+  background-color:var(--row-fill)!important;
+}
+/* The sidebar's scrollbar: the browser itself lightens the thumb under the pointer; from #606060 it comes to #8a8a8a, the grey of the conversation's bar. */
+html[data-kick75] aside.app-shell-left-panel :is(.overflow-y-auto,.overflow-auto):is(:hover,:active) {scrollbar-color:#606060 transparent!important}
+/* <<< k75 hover */
+
+/* >>> k75 note */
+/* k75 note: an existing comment keeps 88 px free above it for a tray and is pulled back up by the same 88 px.
+   While recording, the dictation layout drops the free 88 px but kept the pull, so the window jumped up by 88 px. Drop both together. */
+html[data-kick75] [data-selected-text-annotation-editor] > [data-k75-live-flow="wrap"] {top:0!important}
+/* <<< k75 note */
+
+
+/* >>> k75 menu */
+/* k75 menu: right-click menus drawn in the page by menu.js, in the face, colours and square corners of the rest. */
+html[data-kick75] .k75-menu {
+  position:fixed;left:0;top:0;z-index:2147483000;box-sizing:border-box;padding:4px;outline:none;
+  min-width:160px;max-width:min(360px,calc(100vw - 8px));max-height:calc(100vh - 8px);overflow:hidden auto;
+  background:#262626;color:var(--k-ink);border:1px solid #414141;border-radius:0!important;box-shadow:0 8px 24px #0006;
+  font:400 14px/20px var(--k-ui);user-select:none;pointer-events:auto;-webkit-app-region:no-drag;
+}
+html[data-kick75] .k75-menu-row {display:flex;align-items:center;gap:8px;min-height:32px;box-sizing:border-box;padding:6px 12px;cursor:default}
+html[data-kick75] .k75-menu-row[data-on],html[data-kick75] .k75-menu-row[aria-expanded="true"] {background:#3a3a3a}
+html[data-kick75] .k75-menu-row[aria-disabled="true"] {opacity:.45}
+html[data-kick75] .k75-menu-label {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-kick75] .k75-menu-keys {margin-inline-start:16px;font-size:12px;color:#a8a8a8;white-space:nowrap}
+html[data-kick75] .k75-menu-icon {flex:none;width:16px;height:16px;line-height:16px;text-align:center}
+html[data-kick75] .k75-menu-icon img {display:block;width:16px;height:16px;object-fit:contain}
+html[data-kick75] .k75-menu-mask {background:currentColor;mask-size:contain;mask-repeat:no-repeat;mask-position:center}
+html[data-kick75] .k75-menu-more {flex:none;width:6px;height:6px;margin-inline-start:8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+html[data-kick75] .k75-menu-line {height:1px;margin:4px 12px;background:#444}
+@media (forced-colors:active) {html[data-kick75] .k75-menu-row[data-on] {outline:2px solid Highlight;outline-offset:-2px}}
+/* <<< k75 menu */
+
+
+/* Kick75: skip expanded Pinned and Recents headers, never the rows or a collapsed group's toggle. */
+html[data-kick75] aside.app-shell-left-panel
+  :is([data-app-action-sidebar-section-heading="Pinned"],[data-app-action-sidebar-section-heading="Recents"]):not([data-sidebar-project-container-id^="custom:"] *)
+  [data-sidebar-archive-motion]:has(> div > h2 > [data-app-action-sidebar-section-toggle][aria-expanded="true"]),
+html[data-kick75] aside.app-shell-left-panel
+  details[data-section="pinned"][open] > summary[data-app-action-sidebar-section-toggle],
+html[data-kick75] aside.app-shell-left-panel
+  [data-sidebar-archive-list][data-app-action-sidebar-section-heading="Pinned"][data-app-action-sidebar-section-collapsed="false"]
+  [data-sidebar-sticky-heading] {
+  display: none !important;
+}
+
+/* Kick75: make adjacent Pinned and Recents flow like one chat list.
+   The pinned drop zone already offsets its bottom padding with a negative margin. */
+html[data-kick75] aside.app-shell-left-panel
+  [data-sidebar-project-container-id="pinned"]:not([hidden]):has([data-app-action-sidebar-section-heading="Pinned"][data-app-action-sidebar-section-collapsed="false"]):has(+ div > [data-sidebar-project-container-id="chats"] > [data-app-action-sidebar-section-heading="Recents"][data-app-action-sidebar-section-collapsed="false"]) {
+  padding-bottom: 0 !important;
+}
+html[data-kick75] aside.app-shell-left-panel
+  [data-sidebar-project-container-id="pinned"]:not([hidden]):has([data-app-action-sidebar-section-heading="Pinned"][data-app-action-sidebar-section-collapsed="false"])
+  + div > [data-sidebar-project-container-id="chats"] > [data-app-action-sidebar-section-heading="Recents"][data-app-action-sidebar-section-collapsed="false"]
+  .gap-nav-row-gap.pt-1 {
+  padding-top: var(--spacing-nav-row-gap, 1px) !important;
+}
+
+/* Agent identity, not activity status. Leave native buttons, labels and dimensions alone. */
+html[data-kick75] img[data-k75-agent-dot] {
+  object-fit:none !important;
+  object-position:-1000px -1000px !important;
+  overflow:clip !important;
+  background-color:transparent !important;
+  background-image:var(--k75-agent-ink,none) !important;
+  background-position:center !important;
+  background-size:100% 100% !important;
+  background-repeat:no-repeat !important;
+  border:0 !important;
+  border-radius:0 !important;
+  clip-path:none !important;
+  box-shadow:none !important;
+  filter:none !important;
+  mask:none !important;
+  opacity:1 !important;
+  mix-blend-mode:normal !important;
+}
+
+/* New chat: measure the pane before the flexible home feed takes its
+   scrollbar gutters. Match the conversation's 13.2px insets and 786px cap. */
+@property --k75-home-pane {
+  syntax:"<length>";
+  inherits:true;
+  initial-value:0px;
+}
+html[data-kick75] [class~="@container/left-panel"] > [class*="container-name:home-main-content"]:has([data-home-feed-composer]) {
+  --k75-home-pane:100cqi;
+  scrollbar-gutter:stable both-edges!important;
+}
+html[data-kick75] .mx-auto.w-full:has(> [data-home-feed-composer]) {
+  width:min(786px,calc(max(100%,var(--k75-home-pane)) - 26.4px))!important;
+  max-width:none!important;
+  padding-inline:0!important;
+  margin-inline:auto!important;
+}
+html[data-kick75] [data-home-feed-composer] [data-composer-surface-variant]:has([data-composer-layout="multiline"]) {
+  --spacing-composer-input-footer:calc(var(--spacing) * 2)!important;
+  --min-rows-composer-home:1!important;
+}
+
+
+/* Keep the home and thread bottom edges level, including the docked home variant. */
+html[data-kick75] :is([class*="ComposerRegion-"],[class*="ComposerChrome-"]):has([data-home-feed-composer]) {
+  --thread-composer-bottom-inset:13.2px!important;
+}
+html[data-kick75] [class*="ComposerChrome-"].pb-4:has([data-home-feed-composer]) {
+  padding-bottom:max(env(safe-area-inset-bottom),13.2px)!important;
+}
+
+/* A question temporarily switches the editor to Codex's compact grid.
+   Keep its controls in the lower row, as in the regular composer. The
+   native multiline/attachment/expanded layouts are left alone. */
+html[data-kick75] :is([data-thread-scroll-footer="true"] [data-codex-composer-root][data-composer-placement="thread"],[data-home-feed-composer])
+ [data-composer-body]:not([data-composer-expanded]):not(:has([data-visible-attachments]))
+ [data-composer-rows]:has([data-composer-input][data-composer-layout="single-line"]) {
+  grid-template-columns:minmax(0,auto) auto minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  column-gap:5px!important;
+  row-gap:0!important;
+  padding:0 8px 8px!important;
+  & > [data-composer-leading-controls] {grid-area:2/1!important;justify-self:start!important}
+  & > [data-composer-trailing-controls] {grid-area:2/3!important;justify-self:end!important}
+  & > :has([data-composer-input]) {
+    grid-area:1/1/auto/-1!important;
+    min-width:0!important;margin:0 -8px!important;
+  }
+  & [data-composer-input] {
+    margin:0 0 8px!important;
+    padding:0!important;
+  }
+  & [data-composer-input-layout="single-line"] {
+    display:block!important;box-sizing:content-box!important;
+    height:auto!important;min-height:calc(2 * var(--line-height-composer,20px))!important;
+    max-height:var(--frame-height-limit,25dvh)!important;
+    padding:14px 12px 0!important;margin:0!important;
+    overflow-y:auto!important;
+  }
+  /* The native single-line editor forces height and min-height in this layer. */
+  @layer components {
+    & [data-composer-input-layout="single-line"] > .ProseMirror {
+      height:auto!important;min-height:calc(2 * var(--line-height-composer,20px))!important;
+      padding:0!important;margin:0!important;overflow:visible!important;
+    }
+  }
+}
+
+/* k75 dot footer: Codex writes the height of dot's message box on the list of messages. The browser takes such a value to concern everything inside and works out
+   the whole room a second time, on opening and with every new line typed. Only the list itself uses it. */
+@property --messaging-footer-height{syntax:"*";inherits:false}
+/* k75 dot footer end */
+
+/* k75 step ring: the plan pill's progress ring uses Codex mint. */
+@media (forced-colors:none) {
+  html[data-kick75] svg.text-chart-blue:has(+ span.tabular-nums):has(> circle + circle[stroke-dasharray="100"]) {color:var(--k-mint)!important}
+}
+/* k75 step ring end */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-kick75] [data-k75-glyph] {animation:none!important}
+}
